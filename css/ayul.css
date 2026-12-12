@@ -59,9 +59,13 @@ a { color: inherit; }
 .skip:focus { top: 16px; }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
-/* ---------- scroll → sticky stage → card ---------- */
-.scroll { position: relative; z-index: 1; height: 1100vh; }
-.stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
+/* ---------- stage → card ----------
+   The stage is one screen at the top of the page. Steps never scroll the
+   page: the timeline is held in ayul.js, and only the sign-up section below
+   scrolls. (iPhone Safari loses a sticky stage on a locked page that script
+   scrolls, and showed an empty screen.) */
+.scroll { position: relative; z-index: 1; }
+.stage { position: relative; height: 100vh; height: 100svh; }
 .card {
   position: absolute; inset: var(--m);
   border-radius: 22px;
@@ -456,7 +460,7 @@ a { color: inherit; }
 .bye { font: 900 clamp(34px, 4.4vw, 68px)/1.04 var(--dot); letter-spacing: -.01em; }
 .early label { display: block; margin-bottom: 14px; font: 400 14px/1.4 var(--sans); color: rgba(255, 255, 255, .78); }
 .early-row { display: flex; gap: 8px; padding: 6px; border-radius: 99px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); }
-.early input { flex: 1; min-width: 0; padding: 12px 16px; border: 0; background: transparent; color: #fff; font: 400 15px var(--sans); outline: none; }
+.early input { flex: 1; min-width: 0; padding: 12px 16px; border: 0; background: transparent; color: #fff; font: 400 16px var(--sans); outline: none; }   /* 16px: iPhone Safari zooms the page into anything smaller */
 .early input::placeholder { color: rgba(255, 255, 255, .45); }
 .early button { padding: 12px 20px; border: 0; border-radius: 99px; background: #fff; color: #000; font: 500 14px var(--sans); cursor: pointer; }
 .early button:hover { background: var(--lime); }
@@ -474,8 +478,7 @@ a { color: inherit; }
    The world becomes one still column with a spine thread.
    (With motion, small screens get the deck; see below.)
    ========================================================= */
-.flow-mode .scroll { height: auto; }
-.flow-mode .stage { position: relative; height: auto; }
+.flow-mode .stage { height: auto; }
 .flow-mode .card { position: relative; inset: auto; margin: var(--m); }
 .flow-mode .hdr { position: absolute; padding: 0 16px; height: 58px; grid-template-columns: 1fr auto; }
 .flow-mode .brand svg { width: 76px; height: 19px; }
@@ -569,9 +572,11 @@ a { color: inherit; }
 .flow-mode .g11-c li { white-space: normal; }
 .flow-mode .coins { margin: 10px auto 0; }
 .flow-mode .venn { width: 100%; height: auto; }
-.flow-mode .after { padding-top: 14vh; }
-.flow-mode .after-in { grid-template-columns: 1fr; gap: 34px; }
-.flow-mode .after-row { flex-direction: column; gap: 10px; margin-top: 10vh; }
+/* the sign-up section, one column on phones (the deck's too) */
+.flow-mode .after, .deck-mode .after { padding-top: 14vh; }
+.deck-mode .after { min-height: 100vh; min-height: 100svh; }   /* the glide lands on it, a whole screen */
+.flow-mode .after-in, .deck-mode .after-in { grid-template-columns: 1fr; gap: 34px; }
+.flow-mode .after-row, .deck-mode .after-row { flex-direction: column; gap: 10px; margin-top: 10vh; }
 .flow-mode .ann { display: none; }
 
 /* =========================================================
@@ -582,7 +587,7 @@ a { color: inherit; }
    ========================================================= */
 .dial, .sys { display: none; }
 .deck-mode { --m: 8px; --hh: 54px; --fh: 60px; }
-.deck-mode .stage { height: 100vh; height: 100svh; height: 100dvh; }
+.deck-mode .stage { height: 100vh; height: 100svh; }   /* svh: the screen with the browser bars showing, so the page doesn't shift as they hide */
 html.locked body.deck-mode .stage { touch-action: pinch-zoom; }
 .deck-mode .card { border-radius: 20px; }
 .deck-mode .hdr { padding: 0 16px; }
@@ -741,7 +746,6 @@ html.locked body.deck-mode .stage { touch-action: pinch-zoom; }
 .sys-next { margin-top: 14px; font: 500 9px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--grey); opacity: var(--ix, 0); }
 
 /* ---------- reduced motion: the finished blueprint, still ---------- */
-.still .scroll { height: auto; }
 .still .stage { height: 100vh; height: 100svh; min-height: 620px; }
 .still .yolo, .still .coin, .still .glint, .still .sheen, .still .hint i::after, .still .rec::before { animation: none; }
 .still .gly { transition: none; }

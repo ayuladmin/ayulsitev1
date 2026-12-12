@@ -50,7 +50,7 @@ Everything is a function of one number, `T`, measured in beats. Each stop is a v
 | 2.2 + n | Branch n (0–11): camera moves to it, its thread draws, then its pieces appear one by one. The step stops at 2.2 + n + 0.97, when every piece has landed |
 | 14.2 – 14.95 | Camera pulls back to the full blueprint (last stop) |
 
-The constants are at the top of `js/ayul.js` (`INTRO`, `SHRINK_END`, `STEP0`, `STEPS`). The stops are in `STOPS`, and `PACE` sets how many seconds each beat takes: about 1 second for the pull-back and 1.35 seconds per branch. The camera takes `CAM_MOVE` beats to fly to a branch, then pushes in slowly (`DRIFT`) while the branch holds. The next move starts from where that push-in ended, so there's no jump between steps. The page keeps a real scroll length (60% of the screen height per beat), and every step scrolls it to match. If anything else moves it, such as find-in-page or a link, the page glides to the nearest step.
+The constants are at the top of `js/ayul.js` (`INTRO`, `SHRINK_END`, `STEP0`, `STEPS`). The stops are in `STOPS`, and `PACE` sets how many seconds each beat takes: about 1 second for the pull-back and 1.35 seconds per branch. The camera takes `CAM_MOVE` beats to fly to a branch, then pushes in slowly (`DRIFT`) while the branch holds. The next move starts from where that push-in ended, so there's no jump between steps. Steps never scroll the page. The stage is one screen at the top, `T` is held in the script, and only the sign-up section below it scrolls. Coming back up from the sign-up section shows the full map. An earlier version scrolled a tall page behind a sticky stage; iPhone Safari lost the stage there and showed an empty teal screen, so don't bring that back.
 
 ### Reveal effects
 
@@ -92,11 +92,13 @@ Phones and portrait screens get the same story as a deck: one branch per screen 
 - **Opening:** the chrome logo, full size. On the first swipe it shrinks and flies into the dial in the bottom bar.
 - **The dial:** 12 points like a clock face, one per branch. The red hand turns to the current branch, its point turns lime, and a black arc fills with the branches you've passed. The bar names the branch beside it.
 - **Branch pages:** each page reveals its pieces in the same order as on the map, while the page before slides up and away. The live pictures, the avatar and the body scan are drawn only on the page on screen. The note each branch shows on hover on desktop is shown as the page's last line.
-- **Finale:** the logo flies out of the dial into the middle of a ring, and twelve red threads link it to every branch. Below the ring, an index of all twelve titles jumps straight back to any branch. The next swipe goes to the sign-up section.
+- **Finale:** the logo flies out of the dial into the middle of a ring, and twelve red threads link it to every branch. Below the ring, an index of all twelve titles jumps straight back to any branch. The next swipe goes to the sign-up section, which fills the screen in one column.
 
 Each page is laid out for a phone in `css/ayul.css` (the `DECK MODE` block), with the pictures at their desktop proportions. If a page is taller than the screen, it shrinks to fit (`--fit`); on a tablet it grows a little into the space. The deck code is under "deck" in `js/ayul.js`.
 
 With reduced motion on, phones get one still column instead, with everything already revealed.
+
+iPhone Safari needs two things that other browsers don't. The email field's text is 16px, because Safari zooms the whole page into any field set smaller. And the deck is one fixed screen that never scrolls (see "How the scroll works").
 
 ## Type
 

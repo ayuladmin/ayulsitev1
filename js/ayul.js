@@ -24,7 +24,6 @@
   /* ---------------- timeline ---------------- */
   var INTRO = 0.7, SHRINK_END = 2.0, STEP0 = 2.2, STEPS = 12;
   var FINAL = STEP0 + STEPS, END = FINAL + 0.75;
-  var BEAT_VH = 60;               // scroll length of one beat, in vh
   var W = 1600, H = 860;
   var CORE = { x: 584, y: 374, w: 432, h: 107 };
   var CORE_C = [800, 428];
@@ -340,25 +339,19 @@
     var s = Math.min(AREA.w * 0.62 / CORE.w, AREA.h * 0.5 / CORE.h);
     INTRO_R = { cx: CORE_C[0], cy: CORE_C[1] - 2, w: AREA.w / s, h: AREA.h / s };
   }
-  function setScrollLength() {
-    scrollEl.style.height = (flow || still) ? '' : (END * BEAT_VH + 100) + 'vh';
-  }
 
   /* ---------------- state ---------------- */
   var T = 0, Tt = 0, lastNow = 0;
   var pointer = { x: 0, y: 0, sx: 0, sy: 0, inside: false, cx: 0, cy: 0 };
   var override = null; // final-state click-to-zoom
 
+  // Steps never scroll the page. The stage is one screen at the top, T is held
+  // here and moved only by steps, and only the sign-up section below scrolls;
+  // from there the stage shows the whole map. (iPhone Safari loses a sticky
+  // stage on a locked page that script scrolls: the screen went empty.)
   function targetT() {
     if (still) return END;
-    var top = scrollEl.offsetTop;
-    var range = scrollEl.offsetHeight - window.innerHeight;
-    return clamp((window.scrollY - top) / Math.max(1, range)) * END;
-  }
-  // the page scroll position that shows timeline time T
-  function yForT(t) {
-    var range = scrollEl.offsetHeight - window.innerHeight;
-    return scrollEl.offsetTop + Math.max(0, range) * clamp(t / END);
+    return window.scrollY > endY() + 2 ? END : Tt;
   }
 
   /* ---------------- stepping: one gesture = one step ---------------- */
@@ -375,7 +368,6 @@
   var tween = null;     // { i, c0, c1, t0, dur }: a step in progress
   var glide = null;     // { y0, y1, t0, dur }: the page moving down to the sign-up section
   var locked = false;   // on the map the page never scrolls by itself, only step by step
-  var edgeAt = -1e9;    // when a scroll up from the sign-up section reached the map
 
   function stepMode() { return !flow && !still; }
   function secAt(t) {
@@ -419,14 +411,13 @@
       // Cut to the moment the target page starts building instead.
       tween = null;
       T = Tt = i === 0 ? 0 : i === STOPS.length - 1 ? FINAL + 0.3 : STEP0 + i - 1 + 0.33;
-      window.scrollTo({ top: yForT(T), behavior: 'instant' });
       if (viewport.animate) viewport.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
       if (i === 0) { syncLock(); return; }
     }
     if (instant) {
       tween = null;
       T = Tt = STOPS[i];
-      window.scrollTo({ top: yForT(T), behavior: 'instant' });
+      if (Math.abs(window.scrollY - endY()) > 0.5) window.scrollTo({ top: endY(), behavior: 'instant' });
       syncLock();
       return;
     }
@@ -440,15 +431,13 @@
   function step(dir) {
     goStop((tween ? tween.i : nearestStop(T)) + dir);
   }
-  // advance the running step; keeps the page scroll in sync with it
+  // advance the running step
   function tweenT(now) {
     var u = clamp((now - tween.t0) / tween.dur);
     var g = 0.5 * u + 0.5 * (0.5 - 0.5 * Math.cos(Math.PI * u));   // soft start and landing
     var t = tAtSec(tween.c0 + (tween.c1 - tween.c0) * g);
     if (u >= 1) { t = STOPS[tween.i]; tween = null; }
     Tt = t;
-    var y = yForT(t);
-    if (Math.abs(window.scrollY - y) > 0.5) window.scrollTo({ top: y, behavior: 'instant' });
     return t;
   }
   // from the whole map down to the sign-up section, in one move
@@ -458,6 +447,7 @@
     return a ? Math.min(max, a.getBoundingClientRect().top + window.scrollY) : max;
   }
   function glideDown() {
+    lock(false);   // unlock first: iPhone Safari may not script-scroll a locked page
     glide = { y0: window.scrollY, y1: afterY(), t0: performance.now(), dur: 950 };
   }
   function glideY(now) {
@@ -465,8 +455,8 @@
     window.scrollTo({ top: lerp(glide.y0, glide.y1, ease(u)), behavior: 'instant' });
     if (u >= 1) { glide = null; syncLock(); }
   }
-  function endY() { return yForT(END); }
-  function atEnd() { return !tween && !glide && window.scrollY >= endY() - 3; }
+  function endY() { return scrollEl.offsetTop; }   // the page position that shows the stage
+  function atEnd() { return !tween && !glide && Math.abs(T - END) < 1e-3; }
   function busy() { return !!(tween || glide); }
   function releaseZoom() {
     if (override && !override.out) { override = { R: override.R, t0: performance.now(), out: true, g: override.g }; return true; }
@@ -474,7 +464,6 @@
   }
   // the sign-up section scrolls normally; scrolling up out of it stops on the map
   function toEdge() {
-    edgeAt = performance.now();
     window.scrollTo({ top: endY(), behavior: 'instant' });
     lock(true);
   }
@@ -562,26 +551,10 @@
       goStop(0);
     });
 
-    // Anything else that moves the page: in the sign-up section it scrolls
-    // freely; reaching the map from there stops on the whole map; on the map
-    // (find-in-page, a link) it glides to the nearest step.
-    var settle;
+    // The sign-up section scrolls freely; scrolling back up to the stage
+    // locks the page again, on the whole map.
     window.addEventListener('scroll', function () {
-      if (!stepMode() || busy()) return;
-      var y = window.scrollY, ey = endY();
-      if (y > ey + 2) { lock(false); return; }
-      if (!locked || performance.now() - edgeAt < 700) {
-        if (y < ey - 2) toEdge(); else lock(true);
-        return;
-      }
-      clearTimeout(settle);
-      settle = setTimeout(function () {
-        if (busy() || !stepMode()) return;
-        var y = window.scrollY;
-        if (y > endY() + 2) return;
-        var i = nearestStop(targetT());
-        if (Math.abs(yForT(STOPS[i]) - y) > 2) goStop(i);
-      }, 160);
+      if (stepMode() && !busy()) syncLock();
     }, { passive: true });
   }
 
@@ -1176,7 +1149,6 @@
     body.classList.toggle('flow-mode', flow);
     body.classList.toggle('deck-mode', deck);
     body.classList.toggle('still', still);
-    setScrollLength();
     if (flow) setupFlow();
     setupDeck();
     measure();
@@ -1205,10 +1177,8 @@
     rebuild();
     bindInteractions();
     bindStepping();
-    T = targetT();
+    T = Tt = targetT();   // a reload in the sign-up section shows the whole map above it
     syncLock();
-    // a reload can land between steps: settle on the nearest one
-    if (stepMode() && window.scrollY < endY() - 3) goStop(nearestStop(T), true);
     requestAnimationFrame(frame);
     setTimeout(function () { body.classList.add('ready'); }, 60);
   }
