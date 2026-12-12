@@ -1,0 +1,5 @@
+# Files kept out of the published site (Vercel reads this on every deploy)
+/_v1
+/tools
+/README.md
+.DS_Store
