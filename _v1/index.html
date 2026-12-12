@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AYUL — Coming soon</title>
+<meta name="description" content="AYUL is a new-generation fitness and wellness ecosystem from India: a body-scanning kiosk, an app, culture and community. Coming soon.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Doto:wght@400..900&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ayul.css">
+</head>
+<body>
+<a class="skip" href="#early">Skip to early access</a>
+
+<!-- Shared SVG definitions -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sym" viewBox="0 0 40 20"><path d="M3.5 15.5C8 3.5 13 3.5 18 11s11 8.5 18.5-6.5" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".34" stop-color="#c9cdd2"/>
+      <stop offset=".5" stop-color="#3b3f44"/>
+      <stop offset=".56" stop-color="#8e949b"/>
+      <stop offset=".8" stop-color="#eef0f2"/>
+      <stop offset="1" stop-color="#a3a9b0"/>
+    </linearGradient>
+    <filter id="chromeF" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="5" specularConstant="1.05" specularExponent="26" lighting-color="#ffffff" result="s">
+        <fePointLight x="-400" y="-600" z="500"/>
+      </feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="si"/>
+      <feComposite in="SourceGraphic" in2="si" operator="arithmetic" k1="0" k2="1" k3=".85" k4="0"/>
+    </filter>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-width="1.2"/></pattern>
+  </defs>
+</svg>
+
+<main class="board" id="board">
+<svg class="threads" id="threads" aria-hidden="true"></svg>
+
+<!-- ============================================================
+     ZONE 1 · THE MAP
+     ============================================================ -->
+<section class="zone z-map" id="map" style="--zh:1000" aria-labelledby="ayul-title">
+
+  <header class="n hdr" style="--x:48;--y:34;--w:460">
+    <h1 class="wordmark" id="ayul-title">
+      <svg class="sym" aria-hidden="true"><use href="#sym"/></svg>
+      <span class="wm-text">ayul</span><sup class="wm-reg" aria-hidden="true">®</sup>
+      <span class="sr">AYUL</span>
+    </h1>
+    <p class="hdr-desc mono">Fitness / Wellness / Technology / Culture</p>
+  </header>
+
+  <div class="n status" style="--x:1032;--y:36;--w:360">
+    <p class="status-line">
+      <span class="blink" aria-hidden="true"></span>
+      <span class="serif status-text">Coming soon.</span>
+      <svg class="globe" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18"/>
+        <ellipse class="g1" cx="20" cy="20" rx="18" ry="18"/>
+        <ellipse class="g2" cx="20" cy="20" rx="11" ry="18"/>
+        <ellipse class="g3" cx="20" cy="20" rx="4" ry="18"/>
+        <line x1="2" y1="20" x2="38" y2="20"/>
+        <path d="M5 11h30M5 29h30"/>
+      </svg>
+    </p>
+  </div>
+
+  <!-- The person: centre of the ecosystem -->
+  <div class="n figure" data-node="you" style="--x:918;--y:252;--w:244" role="img" aria-label="A young person in an oversized translucent jacket stands at the centre of the AYUL map, threads running from their head to every idea.">
+    <img class="hero-photo" src="../assets/photos/hero.png" alt="" onload="this.parentNode.classList.add('has-photo')">
+    <canvas class="halftone" data-figure="hero"></canvas>
+    <span class="scan" aria-hidden="true"></span>
+    <span class="knot" data-a="head" data-dir="up" style="left:50%;top:2.5%"></span>
+    <span class="knot" data-a="feet" style="left:44%;top:97%"></span>
+    <span class="tip">That’s you. Everything AYUL builds starts here.</span>
+  </div>
+  <p class="n you-here" style="--x:1084;--y:318;--w:170" aria-hidden="true"><span class="xhair"></span><span class="serif">You are here.</span></p>
+
+  <!-- Q1 -->
+  <article class="n q" data-node="q1" data-from="you#head:main" data-panel="q1" style="--x:48;--y:150;--w:400">
+    <span class="knot bead" style="left:100%"></span>
+    <p class="q-idx dot">Q1</p>
+    <h2 class="q-title"><button type="button" class="q-btn" data-open="q1" aria-haspopup="dialog">Who are we?</button></h2>
+    <p class="q-ans serif">A new-generation fitness and wellness ecosystem.</p>
+    <span class="tip">Open to see where AYUL sits between tech, culture and everyday life.</span>
+  </article>
+  <figure class="n ph" data-node="m-move" data-from="q1" style="--x:96;--y:318;--w:150;--ar:4/5">
+    <div class="frame"><img src="../assets/photos/move.jpg" alt="A skater mid-push under a city flyover" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Skater mid-push under a flyover, Bengaluru. Motion blur, late light.</span></div>
+    <figcaption>Movement, not workouts.</figcaption>
+  </figure>
+  <figure class="n ph" data-node="m-friends" data-from="q1" style="--x:282;--y:350;--w:170;--ar:3/2">
+    <div class="frame"><img src="../assets/photos/friends.jpg" alt="Friends laughing on a rooftop at dusk" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Four friends laughing on a Mumbai rooftop. Film grain.</span></div>
+    <figcaption>Good people.</figcaption>
+  </figure>
+
+  <!-- Q2 -->
+  <article class="n q" data-node="q2" data-from="you#head:main" data-panel="q2" style="--x:520;--y:112;--w:400">
+    <span class="knot bead" style="left:100%"></span>
+    <p class="q-idx dot">Q2</p>
+    <h2 class="q-title"><button type="button" class="q-btn" data-open="q2" aria-haspopup="dialog">What do we do?</button></h2>
+    <p class="q-ans serif">Hardware × software × culture.</p>
+    <span class="tip">Three pillars: a kiosk, an app, and the stories around them.</span>
+  </article>
+  <figure class="n mini kiosk-mini" data-node="m-hw" data-from="q2" style="--x:534;--y:292;--w:74">
+    <img src="../assets/img/kiosk.png" alt="The AYUL kiosk" loading="lazy">
+    <figcaption>Hardware</figcaption>
+    <span class="tip">The AYUL kiosk: a body scan in real places.</span>
+  </figure>
+  <figure class="n mini phone-mini" data-node="m-sw" data-from="q2" style="--x:648;--y:318;--w:78">
+    <div class="phone sm"><div class="screen"><svg class="sym lime" aria-hidden="true"><use href="#sym"/></svg><canvas class="halftone" data-figure="avatar-sm"></canvas></div></div>
+    <figcaption>Software</figcaption>
+    <span class="tip">The AYUL app: your results, your avatar, your people.</span>
+  </figure>
+  <figure class="n mini poster-mini" data-node="m-cu" data-from="q2" style="--x:764;--y:300;--w:120">
+    <div class="poster lime"><span class="serif">Less preaching.<br>More living.</span><span class="play" aria-hidden="true"></span></div>
+    <figcaption>Culture</figcaption>
+    <span class="tip">Content people actually want to watch.</span>
+  </figure>
+
+  <!-- Q3 -->
+  <article class="n q q-right" data-node="q3" data-from="you#head:main" data-panel="q3" style="--x:1130;--y:112;--w:262">
+    <span class="knot bead" style="left:0;top:100%"></span>
+    <p class="q-idx dot">Q3</p>
+    <h2 class="q-title"><button type="button" class="q-btn" data-open="q3" aria-haspopup="dialog">Who do we serve?</button></h2>
+    <p class="q-ans serif">Everyone with a body.</p>
+    <span class="tip">People, the spaces they visit, and the brands they love.</span>
+  </article>
+  <figure class="n ph" data-node="m-people" data-from="q3" style="--x:1256;--y:388;--w:136;--ar:4/5">
+    <div class="frame"><img src="../assets/photos/people.jpg" alt="A college student mid-laugh, candid" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">College student mid-laugh, candid, Delhi metro platform.</span></div>
+    <figcaption>People</figcaption>
+  </figure>
+  <figure class="n ph" data-node="m-spaces" data-from="q3" style="--x:1272;--y:600;--w:120;--ar:1/1">
+    <div class="frame"><img src="../assets/photos/spaces.jpg" alt="A bright shopping-mall atrium" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Mall atrium from above. Clean, bright, busy.</span></div>
+    <figcaption>Spaces</figcaption>
+  </figure>
+  <figure class="n mini brand-mini" data-node="m-brands" data-from="q3" style="--x:1214;--y:744;--w:120">
+    <div class="chrome-obj sneaker" aria-hidden="true"><span class="cb cb-1"></span><span class="cb cb-2"></span></div>
+    <figcaption>Brands</figcaption>
+    <span class="tip">Brands meet people where it’s useful, not where it’s noisy.</span>
+  </figure>
+
+  <!-- Q4 -->
+  <article class="n q q-wide" data-node="q4" data-from="you#head:main" data-panel="q4" style="--x:48;--y:612;--w:520">
+    <span class="knot bead" style="left:100%"></span>
+    <p class="q-idx dot">Q4</p>
+    <h2 class="q-title"><button type="button" class="q-btn" data-open="q4" aria-haspopup="dialog">Why does it matter?</button></h2>
+    <p class="q-ans q-ans-lg serif">Knowing your body shouldn’t be complicated. Living better shouldn’t be boring.</p>
+    <span class="tip">Today, wellness is scattered, costly and a bit joyless. We want to change that.</span>
+  </article>
+  <p class="n t-free" data-node="m-free" data-from="q4" style="--x:640;--y:640;--w:200"><span class="dot big"><span class="rs">₹</span>0</span><span class="mono">Intended cost of the basic kiosk and app for people.</span></p>
+
+  <p class="n hint mono" style="--x:48;--y:880;--w:380">Hover anything to trace its thread. Open a question to go deeper. Scroll to follow the thread down.</p>
+</section>
+
+<!-- ============================================================
+     ZONE 2 · WHO ARE WE
+     ============================================================ -->
+<section class="zone z-who" id="who" style="--zh:960" aria-labelledby="who-h">
+  <div class="n root" data-node="who" data-from="you#feet:spine" style="--x:440;--y:60;--w:620">
+    <p class="tag mono"><span class="dot">Q1</span> Who are we?</p>
+    <h2 class="st serif" id="who-h">A new-generation fitness and wellness ecosystem.</h2>
+    <p class="body">We are building technology, experiences and communities that make fitness and wellness accessible, understandable and enjoyable for every Indian.</p>
+  </div>
+
+  <figure class="n ph" data-node="w-skate" data-from="i-fit:black" style="--x:48;--y:40;--w:280;--ar:3/4">
+    <div class="frame"><img src="../assets/photos/skate.jpg" alt="A skateboarder carving through an empty parking lot" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Skater carving an empty multi-level car park. Wide, grainy, golden.</span></div>
+    <figcaption>Movement</figcaption>
+  </figure>
+  <figure class="n ph" data-node="w-street" data-from="i-ent:black" style="--x:1120;--y:40;--w:272;--ar:4/5">
+    <div class="frame"><img src="../assets/photos/street.jpg" alt="Young people in experimental streetwear at a night market" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Streetwear crew at a night market. Flash, red neon, mid-conversation.</span></div>
+    <figcaption>Culture</figcaption>
+  </figure>
+  <figure class="n crop" data-node="w-tech" data-from="i-tech:black" style="--x:1180;--y:500;--w:212;--ar:1/1">
+    <div class="frame"><img src="../assets/img/kiosk-detail.jpg" alt="Close-up of the AYUL kiosk’s hand electrode and lit edge" loading="lazy" style="object-position:22% 44%;transform:scale(2.6);transform-origin:20% 44%"></div>
+    <figcaption>Technology</figcaption>
+  </figure>
+  <figure class="n ph" data-node="w-chai" data-from="i-life:black" style="--x:48;--y:600;--w:250;--ar:3/2">
+    <div class="frame"><img src="../assets/photos/chai.jpg" alt="Runners sharing chai at a roadside stall at dawn" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Post-run chai at a roadside stall, 6:40 a.m. Steam, sweat, jokes.</span></div>
+    <figcaption>Everyday life</figcaption>
+  </figure>
+
+  <div class="n meet" data-node="meet" data-from="who" style="--x:640;--y:610;--w:220">
+    <span class="knot bead lg" style="left:0;top:50%"></span>
+    <p class="serif">AYUL sits where these seven worlds meet.</p>
+  </div>
+  <p class="n lbl" data-node="i-fit" data-from="meet" style="--x:360;--y:480;--w:190"><span class="xhair"></span>Fitness and wellness</p>
+  <p class="n lbl" data-node="i-ent" data-from="meet" style="--x:930;--y:440;--w:170"><span class="xhair"></span>Entertainment</p>
+  <p class="n lbl" data-node="i-tech" data-from="meet" style="--x:960;--y:590;--w:200"><span class="xhair"></span>Consumer technology</p>
+  <p class="n lbl" data-node="i-life" data-from="meet" style="--x:340;--y:700;--w:150"><span class="xhair"></span>Lifestyle</p>
+  <p class="n lbl" data-node="i-beh" data-from="meet" style="--x:460;--y:820;--w:180"><span class="xhair"></span>Human behaviour</p>
+  <p class="n lbl" data-node="i-com" data-from="meet" style="--x:760;--y:840;--w:150"><span class="xhair"></span>Community</p>
+  <p class="n lbl" data-node="i-pd" data-from="meet" style="--x:980;--y:760;--w:230"><span class="xhair"></span>Physical and digital experiences</p>
+</section>
+
+<!-- ============================================================
+     ZONE 3 · THE PROBLEM
+     ============================================================ -->
+<section class="zone z-problem" id="problem" style="--zh:1000" aria-labelledby="prob-h">
+  <div class="n root" data-node="prob" data-from="who:spine" style="--x:48;--y:40;--w:620">
+    <p class="tag mono"><span class="dot">Q4</span> Why does it matter?</p>
+    <h2 class="st serif" id="prob-h">Right now, wellness comes in pieces.</h2>
+  </div>
+
+  <div class="n frag" data-node="f-apps" data-from="fix#knot:heal" style="--x:90;--y:250;--w:230">
+    <div class="apps" aria-hidden="true"><i>ST</i><i>KC</i><i>GY</i><i>SL</i><i>DT</i><i>H₂O</i><i>BMI</i></div>
+    <p class="frag-t">Seven apps. None of them talk to each other.</p>
+  </div>
+  <div class="n frag" data-node="f-receipt" data-from="fix#knot:heal" style="--x:400;--y:200;--w:190">
+    <div class="receipt mono" aria-hidden="true">
+      <p>BODY ANALYSIS 14:22</p>
+      <p><span>SMM</span><span>28.4</span></p><p><span>PBF</span><span>24.1%</span></p><p><span>VFL</span><span>09</span></p><p><span>BMR</span><span>1642</span></p><p><span>ECW/TBW</span><span>0.382</span></p><p><span>PA 50k</span><span>5.6°</span></p>
+    </div>
+    <p class="frag-t">Results you need a degree to read.</p>
+  </div>
+  <div class="n frag" data-node="f-price" data-from="fix#knot:heal" style="--x:670;--y:280;--w:170">
+    <svg class="pricetag" viewBox="0 0 150 70" aria-hidden="true"><path d="M32 6H144V64H32L8 35Z"/><circle cx="27" cy="35" r="4.5"/><path class="str" d="M23 33C8 26 2 14 9 3"/><text x="90" y="44" text-anchor="middle">₹₹₹₹</text></svg>
+    <p class="frag-t">Priced like a luxury.</p>
+  </div>
+  <div class="n frag" data-node="f-numbers" data-from="fix#knot:heal" style="--x:910;--y:190;--w:270">
+    <div class="numbers mono" aria-hidden="true"><b>72</b><b>8,412</b><b>1,642</b><b>24.1</b><b>6h 12m</b><b>118/76</b><b>0.382</b><b>3.4</b><b>–1.2</b></div>
+    <p class="frag-t">Numbers, numbers, numbers. Meaning, nowhere.</p>
+  </div>
+  <div class="n frag" data-node="f-day1" data-from="fix#knot:heal" style="--x:1220;--y:270;--w:172">
+    <div class="cal mono" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><b>Day 1</b></div>
+    <p class="frag-t">Day 1. Again. All discipline, no fun.</p>
+  </div>
+  <figure class="n ph frag" data-node="f-gym" data-from="fix#knot:heal" style="--x:96;--y:560;--w:200;--ar:4/5">
+    <div class="frame"><img src="../assets/photos/gym.jpg" alt="A nervous first-timer at the doorway of a busy gym" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">First-timer hovering at a gym doorway. Fluorescent, mirrored, loud.</span></div>
+    <figcaption class="frag-t">Walking in for the first time feels like an exam.</figcaption>
+  </figure>
+  <div class="n frag" data-node="f-alone" data-from="fix#knot:heal" style="--x:380;--y:640;--w:200">
+    <p class="dot lonely" aria-hidden="true">10,000</p>
+    <p class="frag-t">Alone with a step count.</p>
+  </div>
+  <div class="n frag" data-node="f-gap" data-from="fix#knot:heal" style="--x:1130;--y:600;--w:262">
+    <div class="gap" aria-hidden="true"><img src="../assets/img/kiosk.png" alt=""><span class="gap-line"></span><span class="phone xs"><span class="screen"></span></span></div>
+    <p class="frag-t">The scan ends. Then nothing happens.</p>
+  </div>
+
+  <div class="n fix" data-node="fix" data-from="prob" style="--x:620;--y:560;--w:460">
+    <span class="knot" data-a="knot" style="left:50%;top:0"></span>
+    <span class="knot" data-a="out" style="left:50%;top:100%"></span>
+    <svg class="sym fix-sym" aria-hidden="true"><use href="#sym"/></svg>
+    <p class="st-2 serif">Knowing your body shouldn’t be complicated. Living better shouldn’t be boring.</p>
+    <p class="mono small">AYUL is the thread between the pieces.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     ZONE 4 · HARDWARE
+     ============================================================ -->
+<section class="zone z-hw" id="hardware" style="--zh:1320" aria-labelledby="hw-h">
+  <div class="n pillars" style="--x:48;--y:40;--w:1344">
+    <p class="tag mono"><span class="dot">Q2</span> What do we do? Three pillars, one connected ecosystem.</p>
+    <p class="pillar-line" role="list">
+      <a role="listitem" href="#hardware-detail" class="pillar" data-node="p-hw" data-from="fix#out:spine">Hardware</a><span class="x serif" aria-hidden="true">×</span><a role="listitem" href="#software" class="pillar" data-node="p-sw">Software</a><span class="x serif" aria-hidden="true">×</span><a role="listitem" href="#culture" class="pillar" data-node="p-cu">Culture</a>
+    </p>
+  </div>
+
+  <figure class="n kiosk" data-node="kiosk" data-from="p-hw" style="--x:470;--y:250;--w:316" id="hardware-detail">
+    <img src="../assets/img/kiosk.png" alt="The AYUL kiosk: a silver column with a canopy height sensor, a tall touchscreen, two hand electrodes and a weighing platform with foot electrodes, edged in lime light.">
+    <span class="scan" aria-hidden="true"></span>
+    <span class="knot" data-a="canopy" style="left:57%;top:6.5%"></span>
+    <span class="knot" data-a="screen" style="left:60%;top:30%"></span>
+    <span class="knot" data-a="hand" style="left:21%;top:46%"></span>
+    <span class="knot" data-a="feet" style="left:30%;top:91.5%"></span>
+    <span class="knot" data-a="top" style="left:50%;top:0"></span>
+    <span class="knot" data-a="base" style="left:50%;top:100%"></span>
+  </figure>
+
+  <div class="n ann" data-node="a-height" data-from="kiosk#canopy>r:ink" style="--x:120;--y:250;--w:270">
+    <p class="ann-k mono">Height sensor</p>
+    <p>Measured from the canopy. No tape, no wall chart.</p>
+  </div>
+  <div class="n ann" data-node="a-bia" data-from="kiosk#hand>r:ink" style="--x:60;--y:560;--w:300">
+    <p class="ann-k mono">Hand electrodes</p>
+    <p>Bioelectrical impedance analysis: a tiny signal estimates muscle, fat and water.</p>
+  </div>
+  <div class="n ann" data-node="a-feet" data-from="kiosk#feet>r:ink" style="--x:110;--y:920;--w:270">
+    <p class="ann-k mono">Foot electrodes and scale</p>
+    <p>Weight, plus segmental readings for arms, legs and trunk.</p>
+  </div>
+
+  <div class="n root hw-root" data-node="hw" data-from="kiosk#screen>l:ink" style="--x:870;--y:250;--w:520">
+    <p class="tag mono">Hardware: the AYUL kiosk</p>
+    <h2 class="st serif" id="hw-h">Meet yourself. In real life.</h2>
+    <p class="lede">Your body. A clearer picture.</p>
+    <p class="body">The kiosk is the physical way into AYUL. Step on, hold the handles and get a clear read of your body, in places you already visit. No equipment to buy. No complicated sign-up.</p>
+  </div>
+
+  <div class="n spec" data-node="spec" data-from="hw:ink" style="--x:870;--y:640;--w:290">
+    <p class="ann-k mono">What a scan covers</p>
+    <ul class="spec-list">
+      <li>Body composition analysis</li>
+      <li>Bioelectrical impedance analysis</li>
+      <li>Height and weight</li>
+      <li>Muscle and fat insights</li>
+      <li>Segmental body measurements</li>
+      <li>Body progress tracking</li>
+      <li>Personalised wellness insights</li>
+    </ul>
+  </div>
+  <div class="n later" data-node="later" data-from="spec:grey" style="--x:1192;--y:660;--w:200">
+    <p class="ann-k mono">Later, maybe</p>
+    <p class="serif">More measurements, added only once they’re accurate and genuinely useful.</p>
+  </div>
+
+  <div class="n journey" style="--x:48;--y:1080;--w:1344" aria-labelledby="journey-h">
+    <p class="ann-k mono" id="journey-h">One visit, start to finish</p>
+    <ol class="steps">
+      <li data-node="j1" data-from="kiosk#base:ink"><span class="dot">1</span><b>Discover</b><span class="serif">Spot it at the mall, the gym, the campus.</span></li>
+      <li data-node="j2" data-from="j1>l:flow"><span class="dot">2</span><b>Step on</b><span class="serif">Shoes off. Hold the handles.</span></li>
+      <li data-node="j3" data-from="j2>l:flow"><span class="dot">3</span><b>Scan</b><span class="serif">Stand still for a short scan.</span></li>
+      <li data-node="j4" data-from="j3>l:flow"><span class="dot">4</span><b>Understand</b><span class="serif">Your results, in plain words.</span></li>
+      <li data-node="j5" data-from="j4>l:flow"><span class="dot">5</span><b>Connect to AYUL</b><span class="serif">Scan the code to save it, if you want.</span></li>
+      <li data-node="j6" data-from="j5>l:flow"><span class="dot">6</span><b>Track progress</b><span class="serif">Come back. See what changed.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================
+     ZONE 5 · SOFTWARE
+     ============================================================ -->
+<section class="zone z-sw" id="software" style="--zh:1340" aria-labelledby="sw-h">
+  <div class="n root" data-node="sw" data-from="j6:spine" style="--x:800;--y:60;--w:592">
+    <p class="tag mono">Software: the AYUL app</p>
+    <h2 class="st serif" id="sw-h">Your life. Your progress. Your world.</h2>
+    <p class="body">Not another dashboard of numbers. A companion that turns your scans, meals, movement and friends into small things you can actually do today.</p>
+  </div>
+
+  <!-- Phones -->
+  <div class="n phone-n" data-node="ph-avatar" data-from="f-avatar>r" style="--x:372;--y:130;--w:236">
+    <div class="phone">
+      <div class="screen scr-avatar">
+        <p class="scr-top mono"><span>Your twin</span><span>v.07</span></p>
+        <canvas class="halftone" data-figure="avatar"></canvas>
+        <p class="scr-cap">Updated after today’s scan.</p>
+        <p class="scr-chips"><span>Stronger legs</span><span>Steadier sleep</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="n phone-n tilt-l" data-node="ph-insights" data-from="f-insights>b" style="--x:96;--y:300;--w:212">
+    <div class="phone">
+      <div class="screen scr-light">
+        <p class="scr-top mono"><span>Since March</span><span>3 scans</span></p>
+        <svg class="seg" viewBox="0 0 60 120" aria-hidden="true">
+          <circle cx="30" cy="12" r="8"/>
+          <rect class="on" x="18" y="24" width="24" height="38" rx="6"/>
+          <rect x="6" y="26" width="9" height="34" rx="4.5"/><rect x="45" y="26" width="9" height="34" rx="4.5"/>
+          <rect class="on" x="18" y="64" width="11" height="50" rx="5"/><rect class="on" x="31" y="64" width="11" height="50" rx="5"/>
+        </svg>
+        <p class="scr-big serif">Your legs are doing the heavy lifting.</p>
+        <p class="scr-row"><span>Muscle</span><b>+0.8 kg</b></p>
+        <p class="scr-row"><span>Body fat</span><b>–1.2%</b></p>
+        <p class="scr-note">What this means: keep the evening walks.</p>
+      </div>
+    </div>
+  </div>
+  <div class="n phone-n tilt-r" data-node="ph-community" data-from="f-community>b" style="--x:604;--y:380;--w:206">
+    <div class="phone">
+      <div class="screen scr-light">
+        <p class="scr-top mono"><span>Community</span><span>Sun 6:00</span></p>
+        <div class="faces" aria-hidden="true"><i></i><i></i><i></i><i></i><b>+21</b></div>
+        <p class="scr-big serif">Monsoon walk club. 23 going.</p>
+        <p class="scr-card">Riya finished the 21-day walking challenge. <span>12 cheers</span></p>
+        <p class="scr-card">Kabir’s first scan. Welcome in. <span>8 cheers</span></p>
+        <p class="scr-btn">I’m in</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="n feat" data-node="f-avatar" data-from="sw" style="--x:870;--y:400;--w:250">
+    <h3>Digital avatar</h3>
+    <p class="serif">A version of you that changes as you do. Original, expressive, Indian in its style.</p>
+  </div>
+  <div class="n feat" data-node="f-insights" data-from="sw" style="--x:96;--y:810;--w:240">
+    <h3>Body insights</h3>
+    <p class="serif">Your reports, explained simply. See what changed since last time, and why it matters.</p>
+  </div>
+  <div class="n feat" data-node="f-workout" data-from="sw" style="--x:870;--y:620;--w:250">
+    <h3>Workout</h3>
+    <svg class="squat" viewBox="0 0 80 60" aria-hidden="true">
+      <g class="sq-a"><circle cx="40" cy="8" r="5"/><path d="M40 13v20M40 18l-12 7M40 18l12 7M40 33l-8 12 0 12M40 33l8 12 0 12"/></g>
+      <g class="sq-b"><circle cx="40" cy="20" r="5"/><path d="M40 25l-4 14M38 29l-16 0M38 29l16 0M36 39l-12 4 6 14M36 39l12 4-6 14"/></g>
+    </svg>
+    <p class="serif">Guidance and animations that teach the movement, then track it.</p>
+  </div>
+  <div class="n feat" data-node="f-nutrition" data-from="sw" style="--x:1150;--y:400;--w:242">
+    <h3>Nutrition</h3>
+    <p class="meal mono">Rajma chawal + curd<br><span>Good protein. High fibre. Add a salad if you can.</span></p>
+    <p class="serif">Practical food advice that fits an Indian kitchen.</p>
+  </div>
+  <div class="n feat" data-node="f-community" data-from="sw" style="--x:604;--y:880;--w:240">
+    <h3>Community</h3>
+    <p class="serif">Share the journey, find your people, join challenges, celebrate progress together.</p>
+  </div>
+  <div class="n feat" data-node="f-progress" data-from="sw" style="--x:1150;--y:620;--w:242">
+    <h3>Progress</h3>
+    <div class="tl mono" aria-hidden="true"><i style="--p:0"></i><i style="--p:.34"></i><i style="--p:.62"></i><i class="now" style="--p:1"></i><span style="--p:0">Jan</span><span style="--p:.34">Mar</span><span style="--p:.62">Jun</span><span style="--p:1">Today</span></div>
+    <p class="serif">Timelines, scan comparisons and milestones that make change visible.</p>
+  </div>
+  <div class="n feat" data-node="f-personal" data-from="sw" style="--x:870;--y:840;--w:250">
+    <h3>Personalisation</h3>
+    <p class="chips mono"><span>Goal: feel stronger</span><span>Vegetarian</span><span>20 min a day</span></p>
+    <p class="serif">It adapts to your goals, preferences and pace.</p>
+  </div>
+
+  <figure class="n loop" data-node="sw-loop" data-from="ph-avatar:ink" style="--x:300;--y:980;--w:300">
+    <svg viewBox="0 0 330 330" role="img" aria-labelledby="loop-t">
+      <title id="loop-t">The AYUL loop: physical scan, digital insights, personalised action, community motivation, progress, repeat scan.</title>
+      <circle class="loop-ring" cx="165" cy="165" r="118"/>
+      <circle class="loop-pulse" r="5"><animateMotion dur="9s" repeatCount="indefinite" path="M165 47a118 118 0 1 1 -0.1 0"/></circle>
+      <g class="loop-st">
+        <circle cx="165" cy="47" r="5"/><text x="165" y="30" text-anchor="middle">Physical scan</text>
+        <circle cx="267" cy="106" r="5"/><text x="280" y="98">Digital</text><text x="280" y="112">insights</text>
+        <circle cx="267" cy="224" r="5"/><text x="280" y="226">Personalised</text><text x="280" y="240">action</text>
+        <circle cx="165" cy="283" r="5"/><text x="165" y="306" text-anchor="middle">Community motivation</text>
+        <circle cx="63" cy="224" r="5"/><text x="50" y="226" text-anchor="end">Progress</text>
+        <circle cx="63" cy="106" r="5"/><text x="50" y="98" text-anchor="end">Repeat</text><text x="50" y="112" text-anchor="end">scan</text>
+      </g>
+      <use href="#sym" x="135" y="150" width="60" height="30" class="loop-sym"/>
+    </svg>
+    <figcaption class="mono">Kiosk and app, one loop</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================
+     ZONE 6 · CULTURE
+     ============================================================ -->
+<section class="zone z-cu" id="culture" style="--zh:1140" aria-labelledby="cu-h">
+  <div class="n root" data-node="cu" data-from="sw-loop:spine" style="--x:48;--y:60;--w:780">
+    <p class="tag mono">Culture: content, entertainment, marketing</p>
+    <h2 class="st st-xl serif" id="cu-h">Less preaching. More living.</h2>
+  </div>
+  <p class="n body cu-copy" data-node="cu-copy" style="--x:48;--y:330;--w:420">AYUL won’t talk like a fitness brand. We want health to feel happier, funnier and more relatable, with global craft and Indian stories, made for people who don’t already care about fitness.</p>
+
+  <p class="n cu-say" data-node="cu-say" data-from="cu:ink" style="--x:48;--y:520;--w:460">Being healthy doesn’t have to be your entire personality.</p>
+  <p class="n cu-say2 serif" data-node="cu-say2" data-from="cu-say:ink" style="--x:48;--y:760;--w:420">Good health. Good people. Good times.</p>
+
+  <figure class="n thumb" data-node="c1" data-from="cu" style="--x:600;--y:270;--w:160">
+    <div class="vid t-lime"><span class="vid-k mono">Short-form</span><span class="vid-t">POV: you finally know what “body fat %” means</span><span class="vid-d mono">0:38</span></div>
+  </figure>
+  <figure class="n thumb" data-node="c2" data-from="cu" style="--x:796;--y:200;--w:190">
+    <div class="vid t-photo"><img src="../assets/photos/culture-runners.jpg" alt="" loading="lazy" onload="this.classList.add('ok')"><span class="vid-k mono">Long-form</span><span class="vid-t">The 5 a.m. runners of Marine Drive</span><span class="vid-d mono">18:42</span></div>
+  </figure>
+  <figure class="n thumb" data-node="c3" data-from="cu" style="--x:1020;--y:96;--w:170">
+    <div class="vid t-black"><span class="vid-k mono">Documentary</span><span class="vid-t serif">What does “healthy” mean in a small town?</span><span class="vid-d mono">Ep. 01</span></div>
+  </figure>
+  <figure class="n thumb" data-node="c4" data-from="cu" style="--x:1214;--y:200;--w:178">
+    <div class="vid t-white"><span class="vid-k mono">Humour</span><span class="vid-t">My dad vs. the kiosk</span><span class="vid-d mono">0:51</span></div>
+  </figure>
+  <figure class="n thumb" data-node="c5" data-from="cu" style="--x:1040;--y:470;--w:150">
+    <div class="vid t-chrome"><span class="vid-k mono">Science, explained</span><span class="vid-t">Is ghee actually bad for you?</span><span class="vid-d mono">4:10</span></div>
+  </figure>
+  <figure class="n thumb" data-node="c6" data-from="cu" style="--x:1230;--y:560;--w:162">
+    <div class="vid t-photo"><img src="../assets/photos/culture-creator.jpg" alt="" loading="lazy" onload="this.classList.add('ok')"><span class="vid-k mono">Creator collab</span><span class="vid-t">30 days of walking, with someone who hates walking</span><span class="vid-d mono">0:59</span></div>
+  </figure>
+  <figure class="n thumb" data-node="c7" data-from="cu" style="--x:600;--y:620;--w:176">
+    <div class="vid t-photo"><img src="../assets/photos/culture-badminton.jpg" alt="" loading="lazy" onload="this.classList.add('ok')"><span class="vid-k mono">Community stories</span><span class="vid-t">Meet the Thursday-night badminton gang</span><span class="vid-d mono">6:15</span></div>
+  </figure>
+  <figure class="n thumb" data-node="c8" data-from="cu" style="--x:820;--y:640;--w:160">
+    <div class="vid t-black t-dot"><span class="vid-k mono">Original show</span><span class="vid-t dot">SWEAT EQUITY</span><span class="vid-d mono">Season 1</span></div>
+  </figure>
+  <figure class="n thumb" data-node="c9" data-from="cu" style="--x:1020;--y:800;--w:190">
+    <div class="vid t-photo"><img src="../assets/photos/culture-streets.jpg" alt="" loading="lazy" onload="this.classList.add('ok')"><span class="vid-k mono">Real-world</span><span class="vid-t">AYUL Sunday Streets: a pop-up you can join</span><span class="vid-d mono">Live</span></div>
+  </figure>
+</section>
+
+<!-- ============================================================
+     ZONE 7 · WHERE
+     ============================================================ -->
+<section class="zone z-where" id="where" style="--zh:1000" aria-labelledby="where-h">
+  <div class="n root center" data-node="where" data-from="cu-say2:spine" style="--x:460;--y:60;--w:520">
+    <p class="tag mono">Where do we exist?</p>
+    <h2 class="st serif" id="where-h">Find us where life happens.</h2>
+    <p class="body">Wellness in places people already go, instead of asking them to go looking for it.</p>
+  </div>
+  <figure class="n kiosk-hub" data-node="hub" data-from="where:ink" style="--x:672;--y:380;--w:96">
+    <img src="../assets/img/kiosk.png" alt="The AYUL kiosk" loading="lazy">
+    <span class="knot" data-a="c" style="left:50%;top:40%"></span>
+  </figure>
+  <p class="n note mono center" style="--x:560;--y:640;--w:320">Intended locations, shown as possibilities. None are confirmed yet.</p>
+
+  <figure class="n ph" data-node="l-mall" data-from="hub#c" style="--x:96;--y:110;--w:240;--ar:4/3"><div class="frame"><img src="../assets/photos/loc-mall.jpg" alt="Shopping mall atrium" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Mall atrium, Saturday 5 p.m.</span></div><figcaption>Shopping malls</figcaption></figure>
+  <figure class="n ph" data-node="l-gym" data-from="hub#c" style="--x:60;--y:420;--w:180;--ar:1/1"><div class="frame"><img src="../assets/photos/loc-gym.jpg" alt="Gym floor" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Neighbourhood gym, chalk in the air.</span></div><figcaption>Gyms</figcaption></figure>
+  <figure class="n ph" data-node="l-fit" data-from="hub#c" style="--x:300;--y:520;--w:160;--ar:4/5"><div class="frame"><img src="../assets/photos/loc-studio.jpg" alt="Fitness studio" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Boutique studio between classes.</span></div><figcaption>Fitness centres</figcaption></figure>
+  <figure class="n ph" data-node="l-campus" data-from="hub#c" style="--x:1070;--y:100;--w:270;--ar:3/2"><div class="frame"><img src="../assets/photos/loc-campus.jpg" alt="University campus quad" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Campus quad between lectures.</span></div><figcaption>Colleges and universities</figcaption></figure>
+  <figure class="n ph" data-node="l-corp" data-from="hub#c" style="--x:1180;--y:420;--w:212;--ar:4/5"><div class="frame"><img src="../assets/photos/loc-corporate.jpg" alt="Corporate campus atrium" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Tech-park atrium, glass and greenery.</span></div><figcaption>Corporate campuses</figcaption></figure>
+  <figure class="n ph" data-node="l-work" data-from="hub#c" style="--x:940;--y:560;--w:180;--ar:1/1"><div class="frame"><img src="../assets/photos/loc-office.jpg" alt="Office breakout space" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Office breakout zone, 4 p.m. slump.</span></div><figcaption>Workplaces</figcaption></figure>
+  <figure class="n ph" data-node="l-life" data-from="hub#c" style="--x:60;--y:690;--w:200;--ar:3/2"><div class="frame"><img src="../assets/photos/loc-lifestyle.jpg" alt="Lifestyle destination" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Weekend market and café strip.</span></div><figcaption>Lifestyle destinations</figcaption></figure>
+  <figure class="n ph" data-node="l-com" data-from="hub#c" style="--x:540;--y:740;--w:200;--ar:4/3"><div class="frame"><img src="../assets/photos/loc-community.jpg" alt="Community space" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Community hall, open doors.</span></div><figcaption>Community spaces</figcaption></figure>
+  <figure class="n ph" data-node="l-event" data-from="hub#c" style="--x:880;--y:780;--w:280;--ar:16/9"><div class="frame"><img src="../assets/photos/loc-event.jpg" alt="Outdoor festival crowd" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Festival crowd at golden hour.</span></div><figcaption>Events and busy public places</figcaption></figure>
+</section>
+
+<!-- ============================================================
+     ZONE 8 · WHO WE SERVE
+     ============================================================ -->
+<section class="zone z-serve" id="serve" style="--zh:1160" aria-labelledby="serve-h">
+  <div class="n root" data-node="serve" data-from="hub:spine" style="--x:48;--y:60;--w:760">
+    <p class="tag mono"><span class="dot">Q3</span> Who do we serve?</p>
+    <h2 class="st st-xl serif" id="serve-h">For everyone with a body.</h2>
+  </div>
+
+  <div class="n branch" data-node="s-people" data-from="serve" style="--x:48;--y:330;--w:400">
+    <h3 class="br-h">People</h3>
+    <p class="body">Beginners, students, working professionals, fitness fans and anyone curious about their body. Wellness shouldn’t belong only to athletes, the wealthy or the experts.</p>
+    <p class="free"><span class="dot"><span class="rs">₹</span>0</span><span>The core kiosk and app experience is intended to be free for people.</span></p>
+  </div>
+  <figure class="n ph" data-node="s-people-ph" data-from="s-people:ink" style="--x:48;--y:720;--w:330;--ar:4/3"><div class="frame"><img src="../assets/photos/serve-people.jpg" alt="Friends of different ages stretching together in a park" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Mixed group stretching in a park. Someone’s clearly joking.</span></div><figcaption>Everyday people</figcaption></figure>
+
+  <div class="n branch" data-node="s-spaces" data-from="serve" style="--x:530;--y:400;--w:360">
+    <h3 class="br-h">Spaces and establishments</h3>
+    <p class="body">Malls, gyms, universities and workplaces get an interactive wellness experience for their visitors, members and teams.</p>
+    <ul class="ticks">
+      <li>Visitor engagement</li><li>A better customer experience</li><li>Wellness initiatives</li><li>Community activation</li><li>Brand differentiation</li><li>Reasons to come back</li>
+    </ul>
+  </div>
+  <figure class="n ph" data-node="s-spaces-ph" data-from="s-spaces:ink" style="--x:560;--y:860;--w:300;--ar:3/2"><div class="frame"><img src="../assets/photos/serve-space.jpg" alt="A kiosk in a busy mall atrium" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Kiosk in a mall atrium, someone mid-scan, friends watching.</span></div><figcaption>Spaces</figcaption></figure>
+
+  <div class="n branch" data-node="s-brands" data-from="serve" style="--x:990;--y:300;--w:402">
+    <h3 class="br-h">Brands and businesses</h3>
+    <p class="body">A new way to meet people in physical and digital places, at a moment when wellness is already on their mind.</p>
+    <ul class="ticks">
+      <li>Fitness and sportswear</li><li>Nutrition</li><li>Consumer technology</li><li>Lifestyle</li><li>Wellness businesses</li><li>FMCG</li><li>Any brand looking for the right audience</li>
+    </ul>
+  </div>
+  <figure class="n ph" data-node="s-brand-ph" data-from="s-brands:ink" style="--x:1000;--y:800;--w:190;--ar:4/5"><div class="frame"><img src="../assets/photos/serve-product.jpg" alt="A running shoe photographed on white" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Sneaker on chrome plinth, hard flash, white sweep.</span></div><figcaption>Product</figcaption></figure>
+  <figure class="n ph" data-node="s-brand-act" data-from="s-brands:ink" style="--x:1216;--y:860;--w:176;--ar:1/1"><div class="frame"><img src="../assets/photos/serve-activation.jpg" alt="A brand pop-up activation with people trying products" loading="lazy" onload="this.classList.add('ok')"><span class="ph-note">Pop-up activation, sampling drinks after a scan.</span></div><figcaption>Activation</figcaption></figure>
+</section>
+
+<!-- ============================================================
+     ZONE 9 · OOH
+     ============================================================ -->
+<section class="zone z-ooh" id="ooh" style="--zh:980" aria-labelledby="ooh-h">
+  <div class="n root" data-node="ooh" data-from="s-brands:spine" style="--x:48;--y:60;--w:640">
+    <p class="tag mono">For brands: rethinking out-of-home</p>
+    <h2 class="st serif" id="ooh-h">Beyond impressions. Into real life.</h2>
+    <p class="body">A billboard gets a glance. Digital ads fight endless scrolling. An AYUL kiosk gets a person who chose to step on, because it’s useful to them.</p>
+  </div>
+  <p class="n ooh-say" data-node="ooh-say" data-from="ooh:ink" style="--x:860;--y:96;--w:532">Real people. Real places. Real attention.</p>
+
+  <div class="n compare" data-node="cmp-old" data-from="ooh:grey" style="--x:48;--y:400;--w:1344">
+    <p class="cmp-k mono">Traditional OOH</p>
+    <svg class="cmp-svg" viewBox="0 0 1344 210" role="img" aria-labelledby="cmp-old-t">
+      <title id="cmp-old-t">Traditional out-of-home: a display, passive exposure, limited direct feedback. People walk past without stopping.</title>
+      <rect class="bb" x="20" y="20" width="230" height="130"/><line class="bb-leg" x1="135" y1="150" x2="135" y2="200"/>
+      <text class="bb-t" x="135" y="92" text-anchor="middle">YOUR AD HERE</text>
+      <line class="walk" x1="0" y1="190" x2="320" y2="190"/>
+      <g class="walkers">
+        <circle r="4"><animateMotion dur="5s" repeatCount="indefinite" path="M-10 190H330"/></circle>
+        <circle r="4"><animateMotion dur="5s" begin="-1.7s" repeatCount="indefinite" path="M-10 190H330"/></circle>
+        <circle r="4"><animateMotion dur="5s" begin="-3.4s" repeatCount="indefinite" path="M-10 190H330"/></circle>
+      </g>
+      <g class="flow flow-grey">
+        <path d="M360 100H1300"/>
+        <circle cx="420" cy="100" r="6"/><text x="420" y="74">Display</text>
+        <circle cx="780" cy="100" r="6"/><text x="780" y="74">Passive exposure</text>
+        <circle cx="1200" cy="100" r="6"/><text x="1200" y="74">Limited direct feedback</text>
+      </g>
+    </svg>
+    <ol class="cmp-list" aria-hidden="true"><li>Display</li><li>Passive exposure</li><li>Limited direct feedback</li></ol>
+  </div>
+
+  <div class="n compare cmp-new" data-node="cmp-new" data-from="ooh" style="--x:48;--y:660;--w:1344">
+    <p class="cmp-k mono">AYUL</p>
+    <svg class="cmp-svg" viewBox="0 0 1344 230" role="img" aria-labelledby="cmp-new-t">
+      <title id="cmp-new-t">AYUL: a useful physical experience, human interaction, brand discovery, optional digital engagement, measurable campaign outcomes. People stop at the kiosk.</title>
+      <image href="../assets/img/kiosk.png" x="100" y="6" width="66" height="156"/>
+      <line class="walk" x1="0" y1="190" x2="320" y2="190"/>
+      <g class="walkers stop">
+        <circle r="4"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;.45;.45;1" keyTimes="0;.35;.7;1" calcMode="linear" path="M-10 190H330"/></circle>
+        <circle r="4"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite" keyPoints="0;.45;.45;1" keyTimes="0;.35;.7;1" calcMode="linear" path="M-10 190H330"/></circle>
+      </g>
+      <g class="flow flow-on">
+        <path d="M360 110H1300"/>
+        <circle cx="400" cy="110" r="7"/><text x="400" y="82">Useful physical</text><text x="400" y="98">experience</text>
+        <circle cx="620" cy="110" r="7"/><text x="620" y="90">Human interaction</text>
+        <circle cx="840" cy="110" r="7"/><text x="840" y="90">Brand discovery</text>
+        <circle cx="1060" cy="110" r="7"/><text x="1060" y="82">Optional digital</text><text x="1060" y="98">engagement</text>
+        <circle class="end" cx="1270" cy="110" r="9"/><text x="1270" y="82">Measurable</text><text x="1270" y="98">campaign outcomes</text>
+      </g>
+    </svg>
+    <ol class="cmp-list on" aria-hidden="true"><li>Useful physical experience</li><li>Human interaction</li><li>Brand discovery</li><li>Optional digital engagement</li><li>Measurable campaign outcomes</li></ol>
+  </div>
+</section>
+
+<!-- ============================================================
+     ZONE 10 · HOW BRANDS CONNECT
+     ============================================================ -->
+<section class="zone z-connect" id="connect" style="--zh:900" aria-labelledby="connect-h">
+  <div class="n root" data-node="connect" data-from="cmp-new:spine" style="--x:48;--y:40;--w:620">
+    <p class="tag mono">How brands connect through AYUL</p>
+    <h2 class="st serif" id="connect-h">Found in real life. Continued online, if people choose.</h2>
+  </div>
+
+  <div class="n privacy" data-node="privacy" data-from="ch-plat:ink" style="--x:900;--y:40;--w:492">
+    <p class="ann-k mono">What brands never get</p>
+    <p class="serif priv-big">Anyone’s personal health data. It isn’t for sale, and it isn’t shared.</p>
+    <ul class="ticks">
+      <li>Contextual advertising, not personal targeting</li>
+      <li>Aggregate campaign measurement</li>
+      <li>Consent before any follow-up</li>
+      <li>Experiences worth stopping for</li>
+    </ul>
+  </div>
+
+  <div class="n chain" style="--x:48;--y:370;--w:1344">
+    <div class="ch" data-node="ch-brands" data-from="connect"><b>Brands</b></div>
+    <div class="ch ch-plat" data-node="ch-plat" data-from="ch-brands>l:flow"><svg class="sym" aria-hidden="true"><use href="#sym"/></svg><b>AYUL platform</b></div>
+    <div class="ch ch-split" data-node="ch-touch" data-from="ch-plat>l:flow"><b>Physical kiosks</b><span class="plus serif">+</span><b>Digital app</b></div>
+    <div class="ch" data-node="ch-people" data-from="ch-touch>l:flow"><b>People</b></div>
+  </div>
+
+  <ul class="n uses" data-node="uses" data-from="ch-plat:ink" style="--x:380;--y:560;--w:1012" aria-label="Ways brands could use AYUL">
+    <li>Digital out-of-home campaigns</li>
+    <li>Location-based advertising</li>
+    <li>Interactive brand activations</li>
+    <li>Product discovery that fits the moment</li>
+    <li>Sponsored fitness and wellness challenges</li>
+    <li>Community campaigns</li>
+    <li>Creator-led brand stories</li>
+    <li>Product launches</li>
+    <li>QR-based campaign journeys</li>
+    <li>Real-world event integrations</li>
+    <li>Digital engagement after physical discovery</li>
+  </ul>
+</section>
+
+<!-- ============================================================
+     ZONE 11 · BRAND PORTAL
+     ============================================================ -->
+<section class="zone z-portal" id="portal" style="--zh:1180" aria-labelledby="portal-h">
+  <div class="n root" data-node="portal" data-from="uses:spine" style="--x:48;--y:40;--w:600">
+    <p class="tag mono">The AYUL Brand Portal, in development</p>
+    <h2 class="st serif" id="portal-h">Your campaign. Out in the world.</h2>
+    <p class="body">Plan, activate, measure and understand your brand’s presence across physical and digital experiences.</p>
+  </div>
+
+  <div class="n cap" data-node="cap-plan" data-from="win#plan>r:ink" style="--x:48;--y:360;--w:270">
+    <h3>Plan</h3><p>Campaign creation, creative uploads, location, kiosk and screen selection, scheduling, budgets.</p>
+  </div>
+  <div class="n cap" data-node="cap-act" data-from="win#act>r:ink" style="--x:48;--y:560;--w:270">
+    <h3>Activate</h3><p>Ad delivery across the network, with a play log for every screen.</p>
+  </div>
+  <div class="n cap" data-node="cap-meas" data-from="win#meas>r:ink" style="--x:48;--y:720;--w:270">
+    <h3>Measure</h3><p>Estimated reach and impressions, kept apart from measured QR interactions, engagement and opt-in conversions.</p>
+  </div>
+  <div class="n cap" data-node="cap-und" data-from="win#und>r:ink" style="--x:48;--y:920;--w:270">
+    <h3>Understand</h3><p>Location-level performance, campaign comparisons and reports.</p>
+  </div>
+
+  <div class="n window" data-node="win" data-from="portal" style="--x:380;--y:330;--w:1012" role="img" aria-label="Illustrative Brand Portal interface with a campaign, location map, play log and a chart separating estimated reach from measured engagement. Sample data.">
+    <span class="knot" data-a="plan" style="left:0;top:22%"></span>
+    <span class="knot" data-a="act" style="left:0;top:55%"></span>
+    <span class="knot" data-a="meas" style="left:0;top:70%"></span>
+    <span class="knot" data-a="und" style="left:0;top:88%"></span>
+    <div class="w-bar mono"><span><svg class="sym" aria-hidden="true"><use href="#sym"/></svg> AYUL for Brands</span><span>Monsoon Move, sample campaign</span><span class="w-live"><i></i>Live preview</span></div>
+    <div class="w-body">
+      <nav class="w-nav mono" aria-hidden="true"><b>Campaigns</b><span>Create</span><span>Assets</span><span>Locations</span><span>Schedule</span><span>Budget</span><span>Reports</span></nav>
+      <div class="w-main" aria-hidden="true">
+        <div class="w-card w-map">
+          <p class="w-k mono">Locations, 6 cities</p>
+          <svg viewBox="0 0 300 170">
+            <g class="grid-dots"></g>
+            <g class="city"><circle cx="70" cy="40" r="5"/><text x="80" y="44">DEL</text></g>
+            <g class="city"><circle cx="48" cy="98" r="5"/><text x="58" y="102">BOM</text></g>
+            <g class="city on"><circle cx="70" cy="112" r="6"/><text x="80" y="116">PNQ</text></g>
+            <g class="city on"><circle cx="118" cy="132" r="7"/><text x="128" y="136">BLR</text></g>
+            <g class="city"><circle cx="150" cy="122" r="5"/><text x="160" y="126">MAA</text></g>
+            <g class="city on"><circle cx="128" cy="92" r="6"/><text x="138" y="96">HYD</text></g>
+          </svg>
+        </div>
+        <div class="w-card w-sched">
+          <p class="w-k mono">Schedule</p>
+          <div class="sched mono"><span>Mon</span><i style="--a:.1;--e:.5"></i><span>Tue</span><i style="--a:.2;--e:.7"></i><span>Wed</span><i style="--a:0;--e:.4"></i><span>Thu</span><i style="--a:.3;--e:.9"></i><span>Fri</span><i style="--a:.5;--e:1"></i></div>
+          <p class="w-k mono">Budget used</p>
+          <div class="meter"><i style="--v:.42"></i></div>
+          <p class="mono w-small">42% of sample budget</p>
+        </div>
+        <div class="w-card w-chart">
+          <p class="w-k mono">Reach vs engagement, week 3</p>
+          <div class="bars">
+            <div class="bar"><i class="est" style="--h:.82"></i><i class="mea" style="--h:.18"></i><span>Mall</span></div>
+            <div class="bar"><i class="est" style="--h:.64"></i><i class="mea" style="--h:.22"></i><span>Gym</span></div>
+            <div class="bar"><i class="est" style="--h:.71"></i><i class="mea" style="--h:.31"></i><span>Campus</span></div>
+            <div class="bar"><i class="est" style="--h:.46"></i><i class="mea" style="--h:.12"></i><span>Office</span></div>
+            <div class="bar"><i class="est" style="--h:.9"></i><i class="mea" style="--h:.26"></i><span>Event</span></div>
+          </div>
+          <p class="legend mono"><span class="lg-est">Estimated reach</span><span class="lg-mea">Measured engagement</span></p>
+        </div>
+        <div class="w-card w-log">
+          <p class="w-k mono">Screen play log</p>
+          <table class="mono">
+            <tr><td>18:02:11</td><td>K-014 BLR</td><td>15s</td><td>Played</td></tr>
+            <tr><td>18:02:40</td><td>K-009 HYD</td><td>15s</td><td>Played</td></tr>
+            <tr><td>18:03:05</td><td>K-021 PNQ</td><td>15s</td><td>QR scan</td></tr>
+            <tr><td>18:03:31</td><td>K-014 BLR</td><td>15s</td><td>Opt-in</td></tr>
+          </table>
+        </div>
+        <div class="w-card w-kpi">
+          <p class="kpi"><span class="mono">Est. impressions</span><b class="dot">48.2k</b><em class="mono">Estimated</em></p>
+          <p class="kpi"><span class="mono">QR interactions</span><b class="dot">1,284</b><em class="mono m">Measured</em></p>
+          <p class="kpi"><span class="mono">Opt-in conversions</span><b class="dot">312</b><em class="mono m">Measured</em></p>
+        </div>
+      </div>
+    </div>
+    <p class="w-foot mono">Illustrative interface. Sample data, not real campaign results.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     ZONE 12 · HOW AYUL EARNS
+     ============================================================ -->
+<section class="zone z-earns" id="earns" style="--zh:1000" aria-labelledby="earns-h">
+  <div class="n root" data-node="earns" data-from="win:spine" style="--x:48;--y:60;--w:600">
+    <p class="tag mono"><span class="dot">Q4</span> How AYUL earns</p>
+    <h2 class="st serif" id="earns-h">Free for people. Valuable for brands.</h2>
+    <p class="body">People shouldn’t have to pay for the basics of understanding their body. So we plan for brands and partners to fund the infrastructure, and for people to get the experience free.</p>
+  </div>
+
+  <div class="n streams" data-node="streams" data-from="earns:ink" style="--x:48;--y:420;--w:560">
+    <p class="ann-k mono">How AYUL intends to earn</p>
+    <ul class="ticks two">
+      <li>Digital out-of-home advertising across the kiosk network</li>
+      <li>Brand advertising and sponsored placements</li>
+      <li>Integrated physical and digital campaigns</li>
+      <li>Brand partnerships</li>
+      <li>Sponsored community challenges</li>
+      <li>Content sponsorships and branded entertainment</li>
+      <li>Experiential marketing and real-world activations</li>
+      <li>Commercial partnerships with establishments</li>
+      <li>Campaign management and reporting services</li>
+    </ul>
+    <p class="note mono">Proposed revenue streams. None of these are live yet.</p>
+  </div>
+
+  <figure class="n cycle" data-node="cycle" data-from="earns" style="--x:700;--y:40;--w:692">
+    <span class="knot" data-a="knot" style="left:23.75%;top:50%"></span>
+    <span class="knot" data-a="bottom" style="left:50%;top:92%"></span>
+    <svg viewBox="0 0 800 700" role="img" aria-labelledby="cyc-t">
+      <title id="cyc-t">The ecosystem loop: brands and partners fund campaigns and experiences, AYUL builds accessible wellness infrastructure, people get useful wellness experiences, meaningful engagement creates value for brands, and the ecosystem grows.</title>
+      <circle class="cyc-ring" cx="400" cy="350" r="210"/>
+      <circle class="loop-pulse" r="6"><animateMotion dur="12s" repeatCount="indefinite" path="M400 140a210 210 0 1 1 -0.1 0"/></circle>
+      <g class="cyc-st">
+        <circle cx="400" cy="140" r="7"/><circle cx="582" cy="245" r="7"/><circle cx="582" cy="455" r="7"/>
+        <circle cx="400" cy="560" r="7"/><circle cx="218" cy="455" r="7"/><circle cx="218" cy="245" r="7"/>
+      </g>
+      <g class="cyc-num">
+        <text x="400" y="112" text-anchor="middle">1</text><text x="604" y="232">2</text><text x="604" y="442">3</text>
+        <text x="400" y="600" text-anchor="middle">4</text><text x="196" y="442" text-anchor="end">5</text><text x="196" y="232" text-anchor="end">6</text>
+      </g>
+      <g class="cyc-lbl">
+        <text x="400" y="78" text-anchor="middle">Brands and business partners</text>
+        <text x="604" y="258"><tspan x="604">Fund campaigns</tspan><tspan x="604" dy="20">and experiences</tspan></text>
+        <text x="604" y="468"><tspan x="604">AYUL builds accessible</tspan><tspan x="604" dy="20">wellness infrastructure</tspan></text>
+        <text x="400" y="628" text-anchor="middle"><tspan x="400">People get useful</tspan><tspan x="400" dy="20">wellness experiences</tspan></text>
+        <text x="196" y="468" text-anchor="end"><tspan x="196">Meaningful engagement</tspan><tspan x="196" dy="20">creates value for brands</tspan></text>
+        <text x="196" y="258" text-anchor="end"><tspan x="196">The ecosystem</tspan><tspan x="196" dy="20">grows</tspan></text>
+      </g>
+      <text class="cyc-zero" x="400" y="378" text-anchor="middle"><tspan class="cyc-rs" dy="-34">₹</tspan><tspan dy="34">0</tspan></text>
+      <text class="cyc-sub" x="400" y="418" text-anchor="middle">for people, by design</text>
+    </svg>
+    <ol class="cyc-list" aria-hidden="true"><li>Brands and business partners</li><li>Fund campaigns and experiences</li><li>AYUL builds accessible wellness infrastructure</li><li>People get useful wellness experiences</li><li>Meaningful engagement creates value for brands</li><li>The ecosystem grows</li></ol>
+  </figure>
+</section>
+
+<!-- ============================================================
+     ZONE 13 · WHY DIFFERENT
+     ============================================================ -->
+<section class="zone z-diff" id="different" style="--zh:1060" aria-labelledby="diff-h">
+  <div class="n root" data-node="diff" data-from="cycle#bottom:spine" style="--x:48;--y:60;--w:640">
+    <p class="tag mono">Why AYUL is different</p>
+    <h2 class="diff-h" id="diff-h">Technology × Health × Culture × Commerce</h2>
+  </div>
+
+  <div class="n nots" data-node="nots" data-from="diff:ink" style="--x:48;--y:300;--w:560">
+    <p class="ann-k mono">AYUL is not simply</p>
+    <ul class="strike">
+      <li>A body composition machine.</li>
+      <li>A fitness tracking app.</li>
+      <li>A social media platform.</li>
+      <li>A digital advertising network.</li>
+      <li>A wellness content company.</li>
+    </ul>
+    <p class="serif all">It’s all of them, connected.</p>
+  </div>
+
+  <div class="n roles" data-node="roles" data-from="nots:ink" style="--x:48;--y:770;--w:620">
+    <p><b>The kiosk</b> creates real-world access.</p>
+    <p><b>The app</b> creates continuity.</p>
+    <p><b>The community</b> creates belonging.</p>
+    <p><b>The content</b> creates cultural relevance.</p>
+    <p><b>Partnerships</b> keep it accessible and growing.</p>
+  </div>
+
+  <div class="n worlds" style="--x:760;--y:120;--w:632">
+    <p class="wd" data-node="wd-tech" style="left:0;top:0">Technology</p>
+    <p class="wd" data-node="wd-health" style="right:0;top:0">Health</p>
+    <p class="wd" data-node="wd-cult" style="left:0;bottom:0">Culture</p>
+    <p class="wd" data-node="wd-com" style="right:0;bottom:0">Commerce</p>
+    <div class="wd-core" data-node="core" data-from="wd-tech wd-health wd-cult wd-com">
+      <span class="chrome-ball" aria-hidden="true"></span>
+      <svg class="sym" aria-hidden="true"><use href="#sym"/></svg>
+    </div>
+  </div>
+  <p class="n one serif" data-node="one" data-from="core:spine" style="--x:760;--y:820;--w:632">One ecosystem. More ways to live better.</p>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="zone z-foot" id="foot" style="--zh:1000">
+  <div class="n chrome-wm" data-node="wm" data-from="one:spine" style="--x:24;--y:40;--w:1392" aria-hidden="true">
+    <svg viewBox="0 0 1400 440">
+      <defs>
+        <linearGradient id="chromeWM" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="430">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".22" stop-color="#dfe3e6"/>
+          <stop offset=".44" stop-color="#9ba2a9"/>
+          <stop offset=".5" stop-color="#23272c"/>
+          <stop offset=".55" stop-color="#4c5259"/>
+          <stop offset=".66" stop-color="#c6cbd0"/>
+          <stop offset=".78" stop-color="#fbfcfc"/>
+          <stop offset=".9" stop-color="#b3b9bf"/>
+          <stop offset="1" stop-color="#6c737a"/>
+        </linearGradient>
+        <filter id="chromeWMF" x="-5%" y="-40%" width="110%" height="180%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/>
+          <feSpecularLighting in="b" surfaceScale="7" specularConstant="1.2" specularExponent="30" lighting-color="#ffffff" result="s">
+            <fePointLight x="300" y="-500" z="420"/>
+          </feSpecularLighting>
+          <feComposite in="s" in2="SourceAlpha" operator="in" result="si"/>
+          <feComposite in="SourceGraphic" in2="si" operator="arithmetic" k1="0" k2="1" k3=".9" k4="0"/>
+        </filter>
+      </defs>
+      <text x="700" y="340" text-anchor="middle" class="wm-chrome" fill="url(#chromeWM)" stroke="#5d646b" stroke-width="1.2" filter="url(#chromeWMF)">ayul</text>
+    </svg>
+  </div>
+
+  <div class="n foot-say" style="--x:48;--y:540;--w:620">
+    <p class="st serif">Here’s to living better.</p>
+    <p class="body">Built for a healthier, happier and more connected world.</p>
+  </div>
+
+  <form class="n early" id="early" style="--x:780;--y:548;--w:612" novalidate>
+    <label for="email" class="ann-k mono">Early access</label>
+    <p class="early-row">
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required aria-describedby="early-msg">
+      <button type="submit">Join the early list</button>
+    </p>
+    <p class="early-msg mono" id="early-msg" role="status" aria-live="polite">We’ll only write when there’s something worth sharing.</p>
+  </form>
+
+  <nav class="n foot-links mono" style="--x:780;--y:730;--w:612" aria-label="Contact and social">
+    <a href="mailto:hello@ayul.example" data-config="email">Say hello</a>
+    <a href="#" data-config="instagram">Instagram</a>
+    <a href="#" data-config="youtube">YouTube</a>
+    <a href="#" data-config="linkedin">LinkedIn</a>
+    <a href="#" data-config="x">X</a>
+  </nav>
+
+  <div class="n end mono" style="--x:48;--y:850;--w:1344">
+    <p>AYUL — Coming soon</p>
+    <p>Designed for life.</p>
+    <p>Built in India.</p>
+    <p class="clock" aria-label="Current time in India"><span class="blink" aria-hidden="true"></span> IST <span id="ist">--:--:--</span></p>
+  </div>
+</footer>
+</main>
+
+<!-- Detail panel -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+  <button type="button" class="panel-x" id="panel-x" aria-label="Close">Close</button>
+  <div class="panel-body" id="panel-body"></div>
+</aside>
+
+<template id="tpl-q1">
+  <p class="q-idx dot">Q1</p>
+  <h2 class="panel-title" id="panel-title">Who are we?</h2>
+  <p class="serif panel-lede">A new-generation fitness and wellness ecosystem.</p>
+  <p>We are building technology, experiences and communities that make fitness and wellness accessible, understandable and enjoyable for every Indian. Less a healthcare company, more a lifestyle movement powered by technology.</p>
+  <p class="ann-k mono">Where AYUL sits</p>
+  <ul class="tree"><li>Consumer technology</li><li>Fitness and wellness</li><li>Human behaviour</li><li>Community</li><li>Entertainment</li><li>Lifestyle</li><li>Physical and digital experiences</li></ul>
+  <p class="panel-go"><a href="#who">Follow the thread to “Who are we”</a></p>
+</template>
+<template id="tpl-q2">
+  <p class="q-idx dot">Q2</p>
+  <h2 class="panel-title" id="panel-title">What do we do?</h2>
+  <p class="serif panel-lede">Hardware × software × culture.</p>
+  <ul class="tree">
+    <li><b>Hardware.</b> The AYUL kiosk: body composition, height and weight, muscle and fat, segmental readings, explained simply.</li>
+    <li><b>Software.</b> The AYUL app: avatar, insights, workouts, nutrition, community, progress, personalisation.</li>
+    <li><b>Culture.</b> Short-form, long-form, documentaries, humour, education, creators, shows and real-world events.</li>
+    <li><b>Where.</b> Kiosks in places people already go: malls, gyms, campuses, workplaces and events.</li>
+  </ul>
+  <p class="panel-go"><a href="#hardware">Hardware</a> <a href="#software">Software</a> <a href="#culture">Culture</a> <a href="#where">Where</a></p>
+</template>
+<template id="tpl-q3">
+  <p class="q-idx dot">Q3</p>
+  <h2 class="panel-title" id="panel-title">Who do we serve?</h2>
+  <p class="serif panel-lede">For everyone with a body.</p>
+  <ul class="tree">
+    <li><b>People.</b> Beginners, students, professionals, enthusiasts, the curious. The core experience is intended to be free.</li>
+    <li><b>Spaces.</b> Malls, gyms, universities and workplaces that want a better experience for visitors, members and teams.</li>
+    <li><b>Brands.</b> Sportswear, nutrition, tech, lifestyle, wellness and FMCG brands looking for real attention in real places.</li>
+  </ul>
+  <p class="panel-go"><a href="#serve">Who we serve</a> <a href="#ooh">Rethinking OOH</a> <a href="#portal">Brand Portal</a></p>
+</template>
+<template id="tpl-q4">
+  <p class="q-idx dot">Q4</p>
+  <h2 class="panel-title" id="panel-title">Why does it matter?</h2>
+  <p class="serif panel-lede">Knowing your body shouldn’t be complicated. Living better shouldn’t be boring.</p>
+  <p>Wellness today is scattered across apps, hard to understand, expensive, number-obsessed, intimidating for beginners, joyless and lonely. The physical and the digital rarely connect.</p>
+  <p>AYUL brings these pieces together, and plans to keep the basics free for people, funded by brands and partners who value real attention.</p>
+  <p class="panel-go"><a href="#problem">The problem</a> <a href="#earns">How AYUL earns</a> <a href="#different">Why it’s different</a></p>
+</template>
+
+<noscript><style>.threads{display:none}</style></noscript>
+<script src="js/figure.js"></script>
+<script src="js/ayul.js"></script>
+</body>
+</html>

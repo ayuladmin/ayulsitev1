@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AYUL — stand-in pictures</title>
+<style>
+  body { margin: 32px; font: 14px/1.5 system-ui, sans-serif; color: #111; background: #f4f4f4; }
+  p { max-width: 60ch; }
+  button { font: inherit; padding: 8px 14px; border: 1px solid #111; border-radius: 999px; background: #d6ff2e; cursor: pointer; }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; align-items: flex-start; }
+  figure { margin: 0; }
+  figure canvas { display: block; background: #fff; box-shadow: 0 0 0 1px #ccc; }
+  figcaption { margin-top: 6px; font: 12px/1.3 ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<h1>Stand-in pictures</h1>
+<p>These fill the photo frames until real photography is in <code>assets/photos/</code>. Download them and put the files in <code>assets/img/scenes/</code>. Open this page through a local server, not as a file, or the browser won't let it save the kiosk pictures.</p>
+<button id="dl" type="button">Download all</button>
+<div class="grid" id="grid"></div>
+<script src="../js/scenes.js"></script>
+<script src="standins.js"></script>
+<script>
+  (function () {
+    var S = window.AYULStandins, grid = document.getElementById('grid'), out = [];
+    var kiosk = new Image();
+    kiosk.onload = kiosk.onerror = function () {
+      S.LIST.forEach(function (item) {
+        var cv = S.render(item, kiosk.naturalWidth ? kiosk : null);
+        cv.style.width = item.w * 2 + 'px';
+        var f = document.createElement('figure');
+        f.appendChild(cv);
+        var c = document.createElement('figcaption');
+        c.textContent = item.file + '.png · ' + cv.width + '×' + cv.height;
+        f.appendChild(c);
+        grid.appendChild(f);
+        out.push({ file: item.file, canvas: cv });
+      });
+      window.__standins = out;
+    };
+    kiosk.src = '../assets/img/kiosk.png';
+    document.getElementById('dl').addEventListener('click', function () {
+      out.forEach(function (o, i) {
+        setTimeout(function () {
+          var a = document.createElement('a');
+          a.download = o.file + '.png';
+          a.href = o.canvas.toDataURL('image/png');
+          a.click();
+        }, i * 250);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
