@@ -1,0 +1,210 @@
+:root {
+  --bone: #f2efe8;
+  --carbon: #141414;
+  --terrain: #39251f;
+  --cobalt: #487eff;
+  --pace: 1;
+  --edge-x: clamp(20px, 3vw, 64px);
+  --edge-top: clamp(18px, 3.1vh, 40px);
+  --edge-bottom: clamp(18px, 3.4vh, 40px);
+  --first-size: clamp(min(25px, 2.5vw), 2.14vw, 39px);
+  --second-size: clamp(min(38px, 3.8vw), 3.06vw, 57px);
+  --sound-size: clamp(15.5px, 1.06vw, 18px);
+  --sound-bottom: calc(var(--edge-bottom) * 1.35 + env(safe-area-inset-bottom));
+  --ease: cubic-bezier(0.22, 0.61, 0.24, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #1d120d;
+}
+
+body {
+  font-family: 'Inter Tight Variable', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, p { margin: 0; font-weight: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+
+.site {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.canvas, .still { position: absolute !important; inset: 0; }
+.canvas { visibility: hidden; }
+.has-land .canvas { visibility: visible; }
+.still { opacity: 0; transition: opacity 1.2s ease; }
+.has-land .still { opacity: 1; }
+.still picture { position: absolute; inset: 0; }
+.still img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; display: block; }
+
+/* ---- the sculpture's own touch area */
+.surface {
+  position: absolute;
+  cursor: pointer;
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ---- interface */
+.interface { position: absolute; inset: 0; pointer-events: none; }
+.interface button { pointer-events: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+.wordmark, .soon, .statement, .hold, .sound { position: absolute; }
+
+.wordmark {
+  top: calc(var(--edge-top) + env(safe-area-inset-top) - 0.165em);
+  left: calc(var(--edge-x) + env(safe-area-inset-left) - 0.02em);
+  font-size: clamp(42px, 3.68vw, 70px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.044em;
+  color: #0c0c0d;
+}
+.soon {
+  top: calc(var(--edge-top) + env(safe-area-inset-top) + 0.02em);
+  right: calc(var(--edge-x) + env(safe-area-inset-right));
+  font-size: clamp(17px, 1.46vw, 26px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.002em;
+  color: var(--carbon);
+}
+.statement {
+  left: calc(var(--edge-x) + env(safe-area-inset-left));
+  /* bottom left, opposite the sound control: "go all in." stands on the same baseline as its label.
+     In Inter Tight that is 0.364em below the middle of the label, and 0.146em above the foot of this line */
+  bottom: calc(var(--sound-bottom) + 22px - 0.364 * var(--sound-size) - 0.146 * var(--second-size));
+  color: #fff;
+}
+.statement-first {
+  position: relative;
+  font-size: var(--first-size);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.008em;
+  white-space: nowrap;
+}
+.statement-first span { display: block; transition: opacity 1.1s var(--ease), filter 1.1s var(--ease), transform 1.4s var(--ease); }
+.statement-first .after { position: absolute; inset: 0 auto auto 0; opacity: 0; transform: translateY(0.18em); filter: blur(5px); }
+[data-state='awake'] .statement-first .before { opacity: 0; transform: translateY(-0.18em); filter: blur(5px); }
+[data-state='awake'] .statement-first .after { opacity: 1; transform: none; filter: none; transition-delay: 0.25s; }
+.statement-second {
+  font-size: var(--second-size);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  margin-top: 0.04em;
+}
+
+.hold {
+  left: 50%;
+  bottom: calc(var(--edge-bottom) * 0.42 + env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 48px;
+  padding: 0 14px !important;
+  font-size: clamp(15.5px, 1.06vw, 18px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.006em;
+  white-space: nowrap;
+}
+.hold > span:first-of-type { transition: opacity 1.1s var(--ease); }
+[data-state='awake'] .hold > span:first-of-type { opacity: 0.5; }
+.hold svg { width: 31px; height: 31px; overflow: visible; transition: transform 0.9s var(--ease); }
+.hold:active svg { transform: scale(1.09); }
+.hold circle { fill: none; stroke: #fff; vector-effect: non-scaling-stroke; }
+.hold-track { stroke-width: 1.4; opacity: 0.86; transition: opacity 0.5s ease; }
+.hold-ring { stroke-width: 2.6; stroke-linecap: butt; }
+.hold-core { fill: #fff !important; stroke: none !important; }
+
+.sound {
+  right: calc(var(--edge-x) + env(safe-area-inset-right) - 10px);
+  bottom: var(--sound-bottom);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 44px;
+  padding: 0 10px !important;
+  font-size: var(--sound-size) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.006em;
+}
+.sound svg { width: 30px; height: 24px; }
+.sound rect { fill: #fff; transform-origin: 50% 50%; transform-box: fill-box; }
+.sound-label { min-width: 4.3em; text-align: left; }
+
+button:focus { outline: none; }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 999px; box-shadow: 0 0 0 5px rgba(20, 20, 20, 0.55); }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- opening */
+.rise { opacity: 0; }
+.is-open .rise { animation: rise calc(0.95s * var(--pace)) var(--ease) calc(var(--at) * var(--pace)) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+
+/* ---- portrait: its own composition, copy set beneath the sculpture */
+@media (max-aspect-ratio: 105/100) {
+  :root {
+    --edge-x: clamp(20px, 5.6vw, 56px);
+    --edge-top: clamp(16px, 2.4vh, 40px);
+    --edge-bottom: clamp(16px, 2.6vh, 44px);
+    --first-size: clamp(23px, min(6.5vw, 4.4vh), 46px);
+    --second-size: clamp(35px, min(10vw, 6.7vh), 70px);
+    --sound-bottom: calc(var(--edge-bottom) + 2px + env(safe-area-inset-bottom));
+  }
+  .wordmark { font-size: clamp(38px, 10.6vw, 76px); }
+  .soon { font-size: clamp(16px, 4.35vw, 30px); top: calc(var(--edge-top) + env(safe-area-inset-top) + 0.22em); }
+  /* between the base and the prompt, two fifths of the spare room above and three below */
+  .statement { top: var(--base-y, 71%); bottom: calc(var(--edge-bottom) + 48px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  .statement::before { content: ''; flex: 2 0 12px; }
+  .statement::after { content: ''; flex: 3 0 4px; }
+  .hold { bottom: calc(var(--edge-bottom) + env(safe-area-inset-bottom)); }
+  .sound-label { display: none; }
+}
+
+/* ---- phone on its side */
+@media (max-height: 480px) and (min-aspect-ratio: 105/100) {
+  :root {
+    --edge-x: clamp(20px, 3.4vw, 40px);
+    --edge-top: 14px;
+    --edge-bottom: 12px;
+    --first-size: clamp(18px, 2.7vw, 24px);
+    --second-size: clamp(27px, 4vw, 36px);
+    --sound-size: 14.5px;
+    --sound-bottom: calc(6px + env(safe-area-inset-bottom));
+  }
+  .wordmark { font-size: 34px; }
+  .soon { font-size: 16px; }
+  .hold { height: 44px; bottom: env(safe-area-inset-bottom); font-size: 14.5px !important; gap: 10px; }
+  .hold svg { width: 25px; height: 25px; }
+  .sound { gap: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { transform: none !important; }
+  .is-open .rise { animation: fade 0.8s ease both; }
+  .statement-first span, [data-state='awake'] .statement-first span { transform: none !important; filter: none !important; }
+  .hold svg { transition: none; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+}

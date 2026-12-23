@@ -1,2 +1,6 @@
 .DS_Store
 .vercel/
+node_modules/
+dist/
+# editable masters for the artwork; large, and not needed to build
+_source/
