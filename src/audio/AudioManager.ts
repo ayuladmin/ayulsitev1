@@ -4,7 +4,10 @@ import { pointer } from '../core/pointer';
 import { signals } from '../core/signals';
 import { noiseBuffer, spaceImpulse, type NoiseColour } from './synthesis';
 
+/** how hard the mix drives its compressor: this shapes the balance between quiet and loud */
 const LEVEL = 0.85;
+/** how loud it is heard. It comes after the compressor, so every sound moves together; 1 is the full mix */
+const VOLUME = 0.6;
 
 interface Voice { gain: AudioParam; tone?: AudioParam }
 interface Graph {
@@ -92,7 +95,7 @@ class AudioManager {
     analyser.smoothingTimeConstant = 0.8;
     analyser.minDecibels = -78;
     analyser.maxDecibels = -20;
-    master.connect(glue).connect(analyser).connect(ctx.destination);
+    master.connect(glue).connect(analyser).connect(gain(VOLUME, ctx.destination));
 
     const space = ctx.createConvolver();
     space.buffer = spaceImpulse(ctx);
@@ -353,8 +356,8 @@ class AudioManager {
     let peak = 0;
     let sq = 0;
     for (const v of d) {
-      peak = Math.max(peak, Math.abs(v));
-      sq += v * v;
+      peak = Math.max(peak, Math.abs(v) * VOLUME);
+      sq += (v * VOLUME) ** 2;
     }
     const db = (v: number) => Math.round(20 * Math.log10(Math.max(v, 1e-6)) * 10) / 10;
     return { peak: db(peak), rms: db(Math.sqrt(sq / d.length)), state: this.g.ctx.state };

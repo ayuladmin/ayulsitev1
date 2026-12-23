@@ -45,6 +45,7 @@ SITE_URL=https://your-domain.com npm run build
 | Where the sculpture stands on each screen shape | `src/core/layout.ts` |
 | Colour grade, grain, vignette | `src/shaders/grade.frag.glsl` |
 | Sound | `src/audio/` (every sound is synthesised; there are no audio files) |
+| How loud the sound is | `VOLUME` in `src/audio/AudioManager.ts` (`0.6`; `1` is the full mix) |
 | Quality levels | top of `src/core/quality.ts` |
 
 ### How it fits together
