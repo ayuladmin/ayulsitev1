@@ -18,9 +18,13 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <style>
-      /* first paint: the land in near darkness, before any script has loaded */
+      /* first paint: the land in near darkness, before any script has loaded.
+         It stays behind the page, where nothing may take it for a picture: when a finger is held anywhere, the Google app
+         and Chrome on iPhone look for one through everything on the page, and open their own menu for it.
+         So it cannot be touched, and it is painted by ::before, which is not an element they can find */
       html, body { margin: 0; background: #1d120d; }
-      #land { position: fixed; inset: -24px; background: url(data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAACwBgCdASowABsAPrVIoEonJCMhqrgN+OAWiWcAtRt8V+Lk+xWkDdHoW/Q+4tsoziBv5P87cl5JI2uLxynNQAD+6OBJ1sRttcf3qB3ZsAlS7W9YYvLrDSWSdIutHUche/1DW6bzFniCbMg3mJJdZIE3rdX1gXdPw+UdAAVyr1wN6kg2yy0ecPiibjIA9qvoZfDjas3IN9TDkaAnAPHTUgAA) 50% 50% / cover; filter: blur(14px); }
+      #land { pointer-events: none; }
+      #land::before { content: ''; position: fixed; inset: -24px; background: url(data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAACwBgCdASowABsAPrVIoEonJCMhqrgN+OAWiWcAtRt8V+Lk+xWkDdHoW/Q+4tsoziBv5P87cl5JI2uLxynNQAD+6OBJ1sRttcf3qB3ZsAlS7W9YYvLrDSWSdIutHUche/1DW6bzFniCbMg3mJJdZIE3rdX1gXdPw+UdAAVyr1wN6kg2yy0ecPiibjIA9qvoZfDjas3IN9TDkaAnAPHTUgAA) 50% 50% / cover; filter: blur(14px); }
     </style>
   </head>
   <body>
