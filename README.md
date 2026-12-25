@@ -1,6 +1,6 @@
 # ayul. the awakening
 
-The coming-soon site: one screen, no scrolling. A silver human figure stands inside 84 sheets of glass in the dunes above the sea. Press and hold for four seconds, or tap once, and it wakes.
+The coming-soon site: one screen, no scrolling. A silver human figure stands inside 84 sheets of glass in the dunes above the sea. Press and hold for three seconds, or tap once, and it wakes.
 
 Built with React, TypeScript, Vite, Three.js (React Three Fiber), custom GLSL shaders and Web Audio.
 

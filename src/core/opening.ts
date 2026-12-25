@@ -14,6 +14,6 @@ function seen() {
 const params = new URLSearchParams(location.search);
 
 export const opening = {
-  /** 1 = the full three seconds */
-  pace: params.has('skip') ? 60 : seen() ? 1.75 : 1,
+  /** 1 = three seconds */
+  pace: params.has('skip') ? 60 : seen() ? 2 : 1.35,
 };

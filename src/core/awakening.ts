@@ -7,8 +7,8 @@ import { clamp, damp } from './math';
  */
 export type Stage = 'dormant' | 'holding' | 'awake' | 'returning';
 
-const HOLD_SECONDS = 4;
-const RETURN_SECONDS = 2.6;
+const HOLD_SECONDS = 3;
+const RETURN_SECONDS = 2;
 const LINGER_SECONDS = 4.4;
 const TAP_MS = 260;
 

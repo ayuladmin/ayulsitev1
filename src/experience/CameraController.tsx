@@ -21,8 +21,8 @@ export function CameraController({ camera }: { camera: PerspectiveCamera }) {
     const s = signals;
     const { distance: D, eye, near: n, far } = CAMERA;
 
-    const panX = -pointer.x * 0.92 + s.driftX * 0.22;
-    const panY = -pointer.y * 0.42 + s.driftY * 0.16;
+    const panX = -pointer.x * 1.4 + s.driftX * 0.22;
+    const panY = -pointer.y * 0.45 + s.driftY * 0.16;
     U.uPan.value.set(panX, panY);
     U.uPush.value = s.push;
 
@@ -41,9 +41,9 @@ export function CameraController({ camera }: { camera: PerspectiveCamera }) {
     const image = U.uPlate.value?.image as { width: number } | undefined;
     if (image) U.uLod.value = Math.max(0, Math.log2((image.width * U.uCrop.value * l.plate.spanX) / (l.w * view.ratio)) - 0.35);
 
-    // about two degrees of travel around the figure, no more
-    const camX = (pointer.x * 0.026 + s.driftX * 0.009) * D;
-    const camY = eye - pointer.y * 0.010 * D + s.driftY * 0.02;
+    // about three degrees of travel either way around the figure, no more
+    const camX = (pointer.x * 0.05 + s.driftX * 0.009) * D;
+    const camY = eye - pointer.y * 0.02 * D + s.driftY * 0.02;
     camera.position.set(camX, camY, D);
     camera.rotation.set(0, 0, 0);
     camera.updateMatrixWorld(true);

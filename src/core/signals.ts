@@ -41,10 +41,10 @@ export const signals = {
 
 let breathPhase = 0.15;
 let breathIndex = 0;
-let glintWait = 3.4;
+let glintWait = 2.4;
 let glintLength = 1;
-let rippleWait = 6;
-let sweepWait = 5;
+let rippleWait = 4;
+let sweepWait = 1.6;
 
 const breathCurve = (t: number) => {
   if (t < 0.4) return smooth(t / 0.4);
@@ -90,7 +90,7 @@ export function updateSignals(dt: number, opts: { land: boolean; ready: boolean;
   const tremor = awakening.engaged ? Math.max(hit, gauss(p - 0.1, 0.12) * 0.55) : hit * 0.25;
   s.tremor += (tremor - s.tremor) * damp(16, dt);
 
-  // ---- a reflection runs down the fracture every 7–12 s
+  // ---- a reflection runs down the fracture every 4–7 s
   if (s.glint < 0) {
     glintWait -= dt;
     if (glintWait <= 0 && s.intro > 2.4) {
@@ -101,26 +101,26 @@ export function updateSignals(dt: number, opts: { land: boolean; ready: boolean;
     s.glint += dt / glintLength;
     if (s.glint > 1.25) {
       s.glint = -1;
-      glintWait = 7 + hash(s.time + 1) * 5 - glintLength;
+      glintWait = 4 + hash(s.time + 1) * 3 - glintLength;
     }
   }
   if (s.ripple < 0) {
     rippleWait -= dt;
     if (rippleWait <= 0) s.ripple = 0;
   } else {
-    s.ripple += dt / 2.6;
+    s.ripple += dt / 1.9;
     if (s.ripple > 1) {
       s.ripple = -1;
-      rippleWait = 9 + hash(s.time + 2) * 6;
+      rippleWait = 5 + hash(s.time + 2) * 3;
     }
   }
 
-  // ---- highlight climbing the edges: once in the opening, then now and again
+  // ---- highlight climbing the edges: once in the opening, then every few seconds; the sheets lift as it passes
   if (s.intro < 2.2) s.sweep = lerp(-0.25, 2.35, seg(s.intro, 0.75, 2.05));
   else {
     sweepWait -= dt;
-    const T = 5.5;
-    if (sweepWait < -T) sweepWait = 5 + hash(s.time + 4) * 5;
+    const T = 3.2;
+    if (sweepWait < -T) sweepWait = 1.8 + hash(s.time + 4) * 2;
     s.sweep = sweepWait < 0 ? lerp(-0.3, 2.4, -sweepWait / T) : -1;
   }
 

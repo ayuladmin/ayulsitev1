@@ -76,6 +76,7 @@ export function HoldIndicator({ awake }: { awake: boolean }) {
   return (
     <button ref={button} type="button" className="hold rise" style={{ '--at': '2.35s' } as React.CSSProperties} aria-label="hold to awaken" aria-pressed={awake} aria-describedby="hold-help">
       <svg viewBox="0 0 32 32" aria-hidden="true">
+        <g className="hold-call"><circle cx="16" cy="16" r={R} /></g>
         <circle cx="16" cy="16" r={R} className="hold-track" />
         <circle ref={ring} cx="16" cy="16" r={R} className="hold-ring" strokeDasharray={TURN} strokeDashoffset={TURN} transform="rotate(-90 16 16)" />
         <circle ref={core} cx="16" cy="16" r="3.2" className="hold-core" opacity="0" />

@@ -76,8 +76,8 @@ export class GlassMotion {
         z: lerp(-0.22, 0.05, wave),
         delay: 0.05 * Math.abs(h - 0.66) * 2 + hash(i + 0.11) * 0.085,
         pace: lerp(0.26, 0.38, hash(i + 0.53)),
-        k: lerp(92, 138, hash(i + 0.9)),
-        c: lerp(16, 23.5, hash(i + 0.21)),
+        k: lerp(140, 205, hash(i + 0.9)),
+        c: lerp(17, 24, hash(i + 0.21)),
       });
       this.layer.setX(i, i);
       for (let j = 0; j < COLS; j++) {
@@ -102,17 +102,21 @@ export class GlassMotion {
       for (let i = 0; i < N; i++) {
         const w = this.wing[i];
         const y = yOf(i);
-        const near = presence * gauss(y - ay, 0.17);
+        const near = presence * gauss(y - ay, 0.2);
         // discovery: small, uneven separations; awakening: the full composition
         const early = seg(s.p, 0.1 + w.delay, 0.1 + w.delay + 0.26);
         const wide = seg(s.p, 0.36 + w.delay * 1.6, 0.36 + w.delay * 1.6 + w.pace);
         const idle = 1 - 0.7 * wide;
+        // open sheets already stand apart, and must keep clear of the words beside them
+        const fan = near * (1 - 0.65 * wide);
+        // at rest the climbing highlight lifts each sheet as it passes
+        const swell = s.sweep > -0.25 ? gauss(y - s.sweep, 0.2) * (1 - presence) * (1 - early) : 0;
         const drift = Math.sin(t * 0.33 + i * 0.61) * 0.0011 * idle + Math.sin(t * 0.21 + i * 0.13) * 0.005 * wide;
-        const tx = lerp(w.side * (0.035 + 0.075 * hash(i + 3.3)) * early, w.x, wide) + near * (w.side * 0.02 + (ax >= 0 ? -1 : 1) * 0.016) + drift;
-        const tz = lerp(0, w.z, wide) + near * 0.11 + Math.sin(t * 0.27 + i * 0.37) * 0.0016;
-        const ty = lerp(w.side * 0.05 * early, w.yaw, wide) + near * (ax * 0.24 + w.side * 0.03) + Math.sin(t * 0.19 + i * 0.21) * 0.012 * wide;
+        const tx = lerp(w.side * (0.035 + 0.075 * hash(i + 3.3)) * early, w.x, wide) + fan * (w.side * 0.085 + (ax >= 0 ? -1 : 1) * 0.02) + swell * w.side * 0.026 + drift;
+        const tz = lerp(0, w.z, wide) + near * 0.2 + swell * 0.07 + Math.sin(t * 0.27 + i * 0.37) * 0.0016;
+        const ty = lerp(w.side * 0.05 * early, w.yaw, wide) + fan * (ax * 0.5 + w.side * 0.16) + swell * w.side * 0.07 + Math.sin(t * 0.19 + i * 0.21) * 0.012 * wide;
         // the sheets above bow up and the ones below bow down, opening a slit where the visitor is
-        const tb = presence * gauss(y - ay, 0.15) * clamp((y - ay) / 0.05, -1, 1) * 0.0125 * (1 + press * 0.5) + Math.sin(t * 0.4 + i * 0.45) * 0.0004;
+        const tb = presence * gauss(y - ay, 0.15) * clamp((y - ay) / 0.05, -1, 1) * 0.022 * (1 + press * 0.5) + Math.sin(t * 0.4 + i * 0.45) * 0.0004;
         const target = [tx, tz, ty, tb];
         for (let a = 0; a < 4; a++) {
           const o = i * 4 + a;
@@ -128,7 +132,7 @@ export class GlassMotion {
     }
 
     let energy = 0;
-    const paint = 1 - Math.exp(-dt * (5 + Math.min(speed, 2) * 3));
+    const paint = 1 - Math.exp(-dt * (9 + Math.min(speed, 2) * 3));
     const refrost = damp(0.62, dt);
     const lift = seg(s.p, 0.1, 0.62);
     const sharp = seg(s.p, 0.55, 0.95);
@@ -141,12 +145,12 @@ export class GlassMotion {
       L[i * 4 + 2] = 0;
       L[i * 4 + 3] = hash(i * 3.7 + 0.5);
       const y = yOf(i);
-      const dy = gauss(y - ay, 0.155);
+      const dy = gauss(y - ay, 0.19);
       const slide = S[i * 4];
       for (let j = 0; j < COLS; j++) {
         const o = i * COLS + j;
         const x = ((j + 0.5) / COLS - 0.5) * 2 * ARTIFACT.glassHalfWidth + slide;
-        const hit = presence * dy * gauss(x - ax, 0.145);
+        const hit = presence * dy * gauss(x - ax, 0.18);
         this.clear[o] += (1 - this.clear[o]) * Math.min(1, hit * 1.25) * paint - this.clear[o] * refrost * (1 - Math.min(1, hit * 1.6));
         const c = clamp(this.clear[o]);
         const frost = this.base[o] * (1 - 0.93 * c) * (1 - 0.72 * lift) * (1 - 0.75 * sharp);
